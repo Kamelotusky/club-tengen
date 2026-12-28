@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Club Tengen de Go</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Enlaces del Club Tengen de Go: sitio del club, Biblioteca Tengen, Ranking de Chile y KifuCL.">
+<meta property="og:title" content="Club Tengen de Go">
+<meta property="og:description" content="Sitio del club, Biblioteca Tengen, Ranking de Chile y KifuCL.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a5b'/%3E%3Cpath d='M16 0V32M0 16H32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
+<style>
+.pg{--bg:#fff;--ink:#15191c;--mut:#59646d;--soft:#fff;--c1:#0b7a5b;--t1:#fff;--c2:#f8e6bf;--t2:#4a3204;--c3:#dfe6fb;--t3:#22336f;--c4:#d7eee5;--t4:#0b4735;--foco:#0b7a5b;
+position:relative;min-height:100vh;box-sizing:border-box;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;padding:18px 18px 32px}
+.pg.noche{--bg:#161a2b;--ink:#f2f4ff;--mut:#c3c9e4;--c1:#ffd479;--t1:#161a2b;--c2:#b9c4ff;--t2:#161a2b;--c3:#7fe0cf;--t3:#161a2b;--c4:#f2f4ff;--t4:#161a2b;--foco:#f2f4ff}
+body{margin:0}
+.pg main{position:relative;max-width:860px;margin:0 auto}
+.foto{display:block;width:100%;height:min(190px,46vw);object-fit:cover;object-position:2% 50%;border-radius:28px}
+.noche .foto{visibility:hidden}
+.cielo{display:none}.noche .cielo{display:block;position:absolute;inset:0;pointer-events:none}
+.cielo svg{position:absolute;width:760px;height:760px;left:calc(50% - 380px);top:-290px;transform:perspective(900px) rotateX(38deg) rotateZ(-14deg)}
+.cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#161a2b00 150px,#161a2b 300px)}
+.tema{position:absolute;right:12px;top:12px;z-index:1;width:76px;height:44px;padding:0;border:0;border-radius:999px;background:#fff;color:#15191c;box-shadow:0 1px 6px #0004;cursor:pointer}
+.tema i{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#e2f3ed;color:#075540;display:grid;place-items:center;transition:transform .2s}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema .luna,.noche .tema .sol{display:none}.noche .tema .luna{display:inline}
+.noche .tema{background:#0b0e19;box-shadow:0 0 0 1.5px #8791bd}.noche .tema i{transform:translateX(32px);background:#b9c4ff;color:#161a2b}
+.pg h1{margin:24px 0 0;font-size:46px;line-height:1;font-weight:650;letter-spacing:-.045em}
+.pg h1 span{display:block}
+.pg p{margin:10px 0 22px;font-size:17px;line-height:1.4;color:var(--mut)}
+.pg nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg nav a{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:176px;box-sizing:border-box;padding:16px;border-radius:24px;text-decoration:none;transition:transform .15s}
+.pg nav a:hover{transform:translateY(-4px)}
+.pg nav a:nth-child(1){background:var(--c1);color:var(--t1)}.pg nav a:nth-child(2){background:var(--c2);color:var(--t2)}.pg nav a:nth-child(3){background:var(--c3);color:var(--t3)}.pg nav a:nth-child(4){background:var(--c4);color:var(--t4)}
+.pg nav svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pg nav strong{display:block;font-size:20px;line-height:1.12;font-weight:650;letter-spacing:-.02em}
+.pg nav small{display:block;margin-top:5px;font-size:14px;line-height:1.3}
+.pg :is(a,button):focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+@media(min-width:700px){.pg{padding-top:32px}.foto{height:218px}.pg nav{grid-template-columns:repeat(4,minmax(0,1fr))}.pg h1 span{display:inline}.pg nav a{min-height:200px}.cielo svg{width:1700px;height:1700px;left:calc(50% - 850px);top:-760px}}
+@media(prefers-reduced-motion:reduce){.pg *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pg" id="pg">
+<div class="cielo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M0 0H12M0 1H12M0 2H12M0 3H12M0 4H12M0 5H12M0 6H12M0 7H12M0 8H12M0 9H12M0 10H12M0 11H12M0 12H12M0 0V12M1 0V12M2 0V12M3 0V12M4 0V12M5 0V12M6 0V12M7 0V12M8 0V12M9 0V12M10 0V12M11 0V12M12 0V12" stroke="#4a5480" stroke-width=".04"/><g fill="#eef1ff"><circle cx="4" cy="6" r=".46"/><circle cx="5" cy="5" r=".46"/><circle cx="7" cy="7" r=".46"/><circle cx="8" cy="5" r=".46"/><circle cx="7" cy="4" r=".46"/></g><g fill="#2f3654" stroke="#6d78ac" stroke-width=".04"><circle cx="5" cy="6" r=".46"/><circle cx="6" cy="5" r=".46"/><circle cx="6" cy="7" r=".46"/><circle cx="8" cy="6" r=".46"/><circle cx="4" cy="7" r=".46"/></g><circle cx="6" cy="6" r=".46" fill="#ffd479"/></svg></div>
+<main>
+<button type="button" class="tema" id="tema" role="switch" aria-checked="false" aria-label="Modo noche"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sol" d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.400 1.400M17.3 17.3l1.400 1.400M18.700 5.3l-1.400 1.400M6.7 17.3l-1.400 1.400"/><path class="luna" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></i></button>
+<img class="foto" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8TLu7i5e9baxdZBGwtTmAIiWQoYwJUeENUJQJEFV6v8Kvn6LvVxAuhyFc1n3hQlaUDg0v8wf5EhDZIhXWcy_3p_7T2fJD0E2VOe8jtfd2vngtF_PH6-6owStJuoPznTSEJiyQN6nlfP31/s1600/Header_pagina_2.jpg" alt="Tengen, Club de Go: piedras sobre un tablero de madera">
+<h1><span>Club Tengen</span> <span>de Go</span></h1>
+<p>Todo lo del club, a un toque.</p>
+<nav aria-label="Enlaces del club">
+<a href="https://www.clubtengen.cl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 1V23M12 1V23M19.500 1V23M1 4.500H23M1 12H23M1 19.500H23" stroke-width="1"/><circle cx="12" cy="12" r="4.600" fill="currentColor" stroke="none"/></svg><span><strong>Club Tengen</strong><small>Clases, torneos y noticias</small></span></a>
+<a href="https://biblioteca-go.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM7 6h4v14H7zM12 7.200l3.700-1 3.600 13-3.800 1zM3 16h4M7 16h4"/></svg><span><strong>Biblioteca Tengen</strong><small>Elige un libro y llévatelo</small></span></a>
+<a href="https://kamelotusky.github.io/Ranking-Go-Chile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V5h6v15M15 20v-10h6v10M2 20h20"/></svg><span><strong>Ranking de Chile</strong><small>Jugadores, torneos y ligas</small></span></a>
+<a href="https://kifu-torneos.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span><strong>KifuCL</strong><small>Registra tu partida con la cámara</small></span></a>
+</nav>
+</main>
+</div>
+<script>
+{const pg=document.getElementById('pg'),b=document.getElementById('tema'),K='go-tema';
+const pon=n=>{pg.classList.toggle('noche',n);b.setAttribute('aria-checked',n);const c=n?'#161a2b':'#ffffff';document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c};
+let n=false;try{n=localStorage.getItem(K)==='noche'}catch{}pon(n);
+b.onclick=()=>{n=!n;pon(n);try{localStorage.setItem(K,n?'noche':'dia')}catch{}}}
+</script>
+</body>
+</html>
