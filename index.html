@@ -9,6 +9,9 @@
 <meta property="og:description" content="Sitio del club, Biblioteca Tengen, Ranking de Chile y KifuCL.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a5b'/%3E%3Cpath d='M16 0V32M0 16H32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Club Tengen">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
 <style>
 .pg{--bg:#fff;--ink:#15191c;--mut:#59646d;--soft:#fff;--c1:#0b7a5b;--t1:#fff;--c2:#f8e6bf;--t2:#4a3204;--c3:#dfe6fb;--t3:#22336f;--c4:#d7eee5;--t4:#0b4735;--foco:#0b7a5b;
@@ -36,6 +39,8 @@ body{margin:0}
 .pg nav svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pg nav strong{display:block;font-size:20px;line-height:1.12;font-weight:650;letter-spacing:-.02em}
 .pg nav small{display:block;margin-top:5px;font-size:14px;line-height:1.3}
+.instalar{display:block;width:100%;min-height:56px;margin-top:12px;padding:12px 16px;border:0;border-radius:20px;background:var(--ink);color:var(--bg);font:600 17px/1.3 Geist,system-ui,sans-serif;cursor:pointer}.instalar[hidden],.pasos[hidden]{display:none}
+.pg .pasos{margin:12px 0 0;color:var(--ink)}
 .pg :is(a,button):focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 @media(min-width:700px){.pg{padding-top:32px}.foto{height:218px}.pg nav{grid-template-columns:repeat(4,minmax(0,1fr))}.pg h1 span{display:inline}.pg nav a{min-height:200px}.cielo svg{width:1700px;height:1700px;left:calc(50% - 850px);top:-760px}}
 @media(prefers-reduced-motion:reduce){.pg *{transition:none!important}}
@@ -55,6 +60,8 @@ body{margin:0}
 <a href="https://kamelotusky.github.io/Ranking-Go-Chile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V5h6v15M15 20v-10h6v10M2 20h20"/></svg><span><strong>Ranking de Chile</strong><small>Jugadores, torneos y ligas</small></span></a>
 <a href="https://kifu-torneos.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span><strong>KifuCL</strong><small>Registra tu partida con la cámara</small></span></a>
 </nav>
+<button type="button" class="instalar" id="instalar" hidden>Instalar como app</button>
+<p class="pasos" id="pasos" role="status" hidden></p>
 </main>
 </div>
 <script>
@@ -62,6 +69,12 @@ body{margin:0}
 const pon=n=>{pg.classList.toggle('noche',n);b.setAttribute('aria-checked',n);const c=n?'#161a2b':'#ffffff';document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c};
 let n=false;try{n=localStorage.getItem(K)==='noche'}catch{}pon(n);
 b.onclick=()=>{n=!n;pon(n);try{localStorage.setItem(K,n?'noche':'dia')}catch{}}}
+{const i=document.getElementById('instalar'),p=document.getElementById('pasos'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev;
+if(!app&&(ios||/Android/.test(navigator.userAgent)))i.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!app)i.hidden=false});
+addEventListener('appinstalled',()=>{i.hidden=true;p.hidden=true});
+i.onclick=async()=>{if(ev){const e=ev;ev=null;e.prompt();await e.userChoice;return}p.textContent=ios?'Toca el botón Compartir del navegador y elige “Agregar a inicio”.':'Abre el menú del navegador (⋮) y elige “Instalar app” o “Agregar a pantalla principal”.';p.hidden=false};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
 </html>

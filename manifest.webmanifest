@@ -1,0 +1,30 @@
+{
+ "name": "Club Tengen de Go",
+ "short_name": "Club Tengen",
+ "description": "Sitio del club, Biblioteca Tengen, Ranking de Chile y KifuCL.",
+ "lang": "es-CL",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
