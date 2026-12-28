@@ -40,6 +40,11 @@ body{margin:0}
 .pg nav strong{display:block;font-size:20px;line-height:1.12;font-weight:650;letter-spacing:-.02em}
 .pg nav small{display:block;margin-top:5px;font-size:14px;line-height:1.3}
 .instalar{display:block;width:100%;min-height:56px;margin-top:32px;padding:12px 16px;border:0;border-radius:20px;background:var(--ink);color:var(--bg);font:600 17px/1.3 Geist,system-ui,sans-serif;cursor:pointer}.instalar[hidden],.pasos[hidden]{display:none}
+.compartir{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-top:12px}.instalar[hidden]~.compartir{margin-top:32px}
+.hoja{box-sizing:border-box;width:min(400px,calc(100vw - 28px));padding:24px;border:0;border-radius:28px;background:var(--bg);color:var(--ink);text-align:center}.noche .hoja{background:#20263c}.hoja::backdrop{background:#070914a6}
+.hoja h2{margin:0;font-size:26px;line-height:1.1;font-weight:650;letter-spacing:-.03em}.pg .hoja p{margin:8px 0 18px;font-size:16px}
+.qr{display:block;width:min(268px,100%);margin:0 auto 6px;padding:32px;box-sizing:border-box;border-radius:20px;background:#fff}.hoja .instalar{margin-top:12px}.hoja .compartir{background:none}
+.hoja .cerrar{min-height:48px;margin-top:8px;padding:8px 20px;border:0;background:none;color:var(--ink);font:600 16px Geist,system-ui,sans-serif;cursor:pointer}
 .pg .pasos{margin:12px 0 0;color:var(--ink)}
 .pg :is(a,button):focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 @media(min-width:700px){.pg{padding-top:32px}.foto{height:218px}.pg nav{grid-template-columns:repeat(4,minmax(0,1fr))}.pg h1 span{display:inline}.pg nav a{min-height:200px}.cielo svg{width:1700px;height:1700px;left:calc(50% - 850px);top:-760px}}
@@ -62,6 +67,10 @@ body{margin:0}
 </nav>
 <button type="button" class="instalar" id="instalar" hidden>Instalar app</button>
 <p class="pasos" id="pasos" role="status" hidden></p>
+<button type="button" class="instalar compartir" id="compartir">Compartir app</button>
+<dialog class="hoja" id="hoja" aria-labelledby="hojat"><h2 id="hojat">Compartir la app</h2><p>Que la otra persona lea este código con la cámara de su celular.</p>
+<svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Código QR de la app del Club Tengen" shape-rendering="crispEdges"><path fill="#15191c" d="M0 0h7v1h-7zM10 0h1v1h-1zM14 0h2v1h-2zM19 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h3v1h-3zM17 1h4v1h-4zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h4v1h-4zM17 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h3v1h-3zM14 5h4v1h-4zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h3v1h-3zM20 7h1v1h-1zM0 8h3v1h-3zM4 8h5v1h-5zM12 8h2v1h-2zM15 8h3v1h-3zM20 8h3v1h-3zM26 8h1v1h-1zM1 9h2v1h-2zM5 9h1v1h-1zM8 9h2v1h-2zM11 9h3v1h-3zM17 9h2v1h-2zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h4v1h-4zM10 10h4v1h-4zM16 10h1v1h-1zM20 10h2v1h-2zM23 10h2v1h-2zM26 10h3v1h-3zM2 11h2v1h-2zM5 11h1v1h-1zM9 11h2v1h-2zM12 11h3v1h-3zM17 11h2v1h-2zM20 11h2v1h-2zM27 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM10 12h2v1h-2zM13 12h1v1h-1zM16 12h2v1h-2zM19 12h4v1h-4zM25 12h1v1h-1zM27 12h2v1h-2zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h2v1h-2zM13 13h1v1h-1zM16 13h2v1h-2zM21 13h2v1h-2zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h2v1h-2zM4 14h3v1h-3zM8 14h2v1h-2zM17 14h2v1h-2zM21 14h1v1h-1zM23 14h3v1h-3zM27 14h2v1h-2zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h2v1h-2zM11 15h1v1h-1zM13 15h5v1h-5zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM0 16h2v1h-2zM4 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM12 16h2v1h-2zM17 16h3v1h-3zM21 16h2v1h-2zM25 16h1v1h-1zM27 16h2v1h-2zM2 17h3v1h-3zM7 17h6v1h-6zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h5v1h-5zM10 18h4v1h-4zM16 18h2v1h-2zM21 18h4v1h-4zM27 18h2v1h-2zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h3v1h-3zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h4v1h-4zM11 20h1v1h-1zM13 20h5v1h-5zM19 20h6v1h-6zM8 21h4v1h-4zM16 21h1v1h-1zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM8 22h2v1h-2zM13 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM13 23h2v1h-2zM17 23h2v1h-2zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h2v1h-2zM20 24h5v1h-5zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h3v1h-3zM16 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h2v1h-2zM14 26h1v1h-1zM17 26h1v1h-1zM20 26h2v1h-2zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM12 27h2v1h-2zM16 27h3v1h-3zM20 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM11 28h2v1h-2zM14 28h9v1h-9zM27 28h2v1h-2z"/></svg>
+<button type="button" class="instalar" id="enviar">Enviar enlace</button><button type="button" class="instalar compartir" id="copiar">Copiar enlace</button><button type="button" class="cerrar" id="cerrar">Cerrar</button></dialog>
 </main>
 </div>
 <script>
@@ -75,6 +84,11 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!app)i.hid
 addEventListener('appinstalled',()=>{i.hidden=true;p.hidden=true});
 i.onclick=async()=>{if(ev){const e=ev;ev=null;e.prompt();await e.userChoice;return}p.textContent=ios?'Toca el botón Compartir del navegador y elige “Agregar a inicio”.':/Android/.test(navigator.userAgent)?'Abre el menú del navegador (⋮) y elige “Instalar app” o “Agregar a pantalla principal”.':'En Chrome o Edge, abre el menú del navegador y busca la opción de instalar esta página como app. Si ya la instalaste, ábrela desde tus aplicaciones.';p.hidden=false};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+{const $=i=>document.getElementById(i),h=$('hoja'),U='https://kamelotusky.github.io/club-tengen/',c=$('copiar');
+if(!navigator.share)$('enviar').hidden=true;
+$('compartir').onclick=()=>{c.textContent='Copiar enlace';h.showModal()};$('cerrar').onclick=()=>h.close();h.onclick=e=>{if(e.target===h)h.close()};
+$('enviar').onclick=()=>navigator.share({title:'Club Tengen de Go',text:'Todo lo del Club Tengen de Go en una app',url:U}).catch(()=>{});
+c.onclick=async()=>{try{await navigator.clipboard.writeText(U);c.textContent='Enlace copiado'}catch{prompt('Copia este enlace:',U)}}}
 </script>
 </body>
 </html>
