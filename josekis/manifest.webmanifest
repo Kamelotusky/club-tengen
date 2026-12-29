@@ -1,0 +1,17 @@
+{
+ "name": "Tengen Josekis",
+ "short_name": "Tengen Josekis",
+ "description": "Diccionario de josekis de Go en español.",
+ "lang": "es-CL",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0b7a5b",
+ "icons": [
+  {"src": "josekis-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "josekis-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "josekis-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
