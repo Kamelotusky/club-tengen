@@ -1,4 +1,4 @@
-import{leer,tablero,camino,numero,xy}from'./sgf.js?v=8';import{comentario,agrega}from'./traduce.js?v=8';
+import{leer,tablero,camino,numero,xy}from'./sgf.js?v=9';import{comentario,agrega}from'./traduce.js?v=9';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),LET='ABCDEFGHJKLMNOPQRST',COL=['Blanco','Negro'];
 const APER={pd:'Hoshi (4-4)',qd:'Komoku (3-4)',qc:'San-san (3-3)',oc:'Mokuhazushi (5-3)',od:'Takamoku (5-4)',oe:'5-5',nc:'Oomokuhazushi (6-3)',nd:'Ootakamoku (6-4)',qj:'Reducción en el borde',pc:'Komoku (3-4)',pe:'Takamoku (5-4)',qe:'Mokuhazushi (5-3)'};
 const CRED=`<p class="mut">Kogo’s Joseki Dictionary, de Gary Odom, con aportes de Andre Ay, Alexander Dinerchtein y Stefan Verstraeten. Traducido desde los comentarios de Gary Odom. <a href="https://waterfire.us/joseki.htm" target="_blank" rel="noopener">Página oficial</a></p>`;
@@ -30,7 +30,7 @@ async function abrir(f){$('av').textContent='Abriendo…';try{if(f.size>3e7)thro
 let pro=null;const espejo=m=>/^[a-s]{2}$/.test(m)?letra(18-(m.charCodeAt(1)-97),18-(m.charCodeAt(0)-97)):m;
 function indexa(r){pro=new Map();const s=[[r,'','']];while(s.length){const[x,a,b]=s.pop();for(const k of x.k){const p=a+k.m,q=b+espejo(k.m);if(!pro.has(q))pro.set(q,k);pro.set(p,k);s.push([k,p,q])}}}
 const mio=x=>dicc[id]?.solo&&x.a&&pro?.get(ruta(x))||null;
-const FIJOS={todos:{nom:'Todos',todos:true,ia:true,solo:true},esenciales:{nom:'Esenciales',url:'esenciales.sgf'},kogo:{nom:'Kogo',url:'kogo.sgf',kogo:true}},dan:{nom:'Nivel dan',url:'dan.sgf',solo:true,dan:true},ia:{nom:'IA Joseki',url:'ia.sgf',solo:true,ia:true};
+const FIJOS={todos:{nom:'Todos',todos:true,ia:true,solo:true},esenciales:{nom:'Esenciales',url:'esenciales.sgf'},kogo:{nom:'Kogo',url:'kogo.sgf',kogo:true},dan:{nom:'Nivel dan',url:'dan.sgf',solo:true,dan:true},ia:{nom:'IA Joseki',url:'ia.sgf',solo:true,ia:true}};
 // Une los cuatro diccionarios en un árbol. Kogo es la base; los demás se suman, reflejados si hace falta para calzar.
 async function une(){const D=await Promise.all(['kogo','esenciales','ia','dan'].map(async k=>k==='kogo'?leer(dicc.kogo.txt??await baja(FIJOS.kogo.url)):carga(k))),raiz=D[0].raiz;let total=D[0].total;raiz.p={};
  for(const o of D.slice(1)){const s=[[raiz,o.raiz,false,true]];while(s.length){const[a,b,rf,sim]=s.pop();for(const h of b.k){if(h.m===null)continue;let r=rf,m=r?espejo(h.m):h.m,k=a.k.find(x=>x.m===m&&x.t===h.t);const eje=m===espejo(m);
