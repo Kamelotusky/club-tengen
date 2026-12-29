@@ -34,7 +34,12 @@ Todas las secuencias se pueden girar o reflejar.]
 (;B[qg]N[Extensión de dos puntos]C[Más ancho y bajo que el salto de caballo: toma más borde.];W[qc];B[rc];W[pc];B[re];W[kc]C[La misma forma, con Negro un paso más lejos en el borde derecho.])
 (;B[ld]N[Pinza alta de dos puntos]C[Pinza de pelea. De aquí sale la «espada mágica de Muramasa», famosa por lo difícil. Está en el diccionario de Kogo.]))
 (;W[nd]N[Aproximación alta y lejana]C[Blanco se aproxima desde lejos y evita el contacto.];B[pf]C[Negro ocupa el punto ancho de su lado.];W[jc]C[Blanco hace lo mismo arriba. Los dos quedan conformes.])
-(;W[nc]N[Aproximación baja y lejana]C[La aproximación más suave. Deja la esquina a Negro.];B[pc]C[Negro asegura la esquina.];W[kc]C[Blanco se extiende y queda asentado.]))
+(;W[nc]N[Aproximación baja y lejana]C[La aproximación más suave. Deja la esquina a Negro.];B[pc]C[Negro asegura la esquina.];W[kc]C[Blanco se extiende y queda asentado.])
+(;W[pd]N[Pegarse en el 4-4]C[Blanco se pega por arriba. Es una idea moderna, para asentarse o ganar tiempo; los diccionarios antiguos no la traen.]
+(;B[pc]N[Pasar por abajo]C[La respuesta principal: Negro pasa por abajo y toma la esquina. Blanco ya puede jugar en otra parte.]
+(;W[qe]C[Blanco juega hane por el otro lado.];B[od]C[Negro también juega hane. Las dos partes quedan con cortes, así que hay que leer bien lo que sigue.])
+(;W[oc]N[Bloquear]C[Blanco bloquea por arriba.];B[pe]C[Negro responde del otro lado de la piedra blanca y desarrolla la derecha.]))
+(;B[qc]N[Bajar]C[Negro baja con calma y asegura la esquina, sin dejar cortes.];W[pe]C[Blanco se estira y construye hacia el centro.])))
 (;B[qc]N[San-san (3-3)]C[El 3-3 toma la esquina de una sola vez, pero queda bajo.];W[pd]N[Golpe de hombro]C[Blanco presiona desde el 4-4 y construye influencia.];B[qd]C[Negro empuja por el lado que le interesa.];W[pe];B[ob]C[Negro se desliza por el otro lado.];W[md];B[rf];W[ph]C[Negro tiene la esquina viva y Blanco una muralla con dos saltos. Resultado parejo.])
 (;B[oc]N[Mokuhazushi (5-3)]C[El 5-3 renuncia a la esquina a cambio de desarrollo por el borde.];W[qd]N[Entrada al 3-4]C[Blanco ocupa el 3-4, la entrada más común.]
 (;B[pe]N[Presionar]C[Negro presiona desde arriba y busca influencia.];W[qe]C[Blanco se arrastra por la tercera línea.];B[pf];W[qg]C[Blanco salta adelante para no seguir empujado.];B[jc]C[Negro se extiende: tiene un marco por arriba y Blanco tiene la esquina y el borde.])

@@ -1,5 +1,5 @@
 // Guarda el diccionario para que funcione sin conexión. Con conexión, siempre usa la versión más nueva.
-const C='tengen-josekis-4';
+const C='tengen-josekis-5';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','geist.woff2','manifest.webmanifest','josekis-192.png','app.js?v=4','sgf.js?v=4','traduce.js?v=4','esenciales.sgf','ia.sgf','dan-jugadas.sgf','kogo.sgf','kogo-es.json'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('tengen-josekis-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
