@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tengen Juegos</title>
+<meta name="description" content="Variantes de Go para jugar en un tablero real: Go con cartas, Zona prohibida y Punto obligado. El celular lleva el tiempo y pone las sorpresas.">
+<meta name="theme-color" content="#0b7a5b">
+<link rel="icon" type="image/png" href="juegos-192.png">
+<link rel="apple-touch-icon" href="juegos-180.png">
+<meta name="apple-mobile-web-app-title" content="Tengen Juegos">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{const t=localStorage.getItem("go-tema");document.documentElement.dataset.theme=t==="noche"?"dark":"light"}catch{}</script>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161a2b);--ink:light-dark(#15191c,#f2f4ff);--mut:light-dark(#59646d,#b9c1de);--soft:light-dark(#eef2f3,#252c45);--ac:light-dark(#0b7a5b,#ffd479);--aci:light-dark(#fff,#161a2b);--tb:#eec88a;--tl:#6b4a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,8vw,60px);line-height:1;font-weight:650;letter-spacing:-.045em}h2{font-size:28px;line-height:1.1;font-weight:650;letter-spacing:-.03em}h3{font-size:18px;font-weight:650}
+button{font:inherit;color:inherit;border:0;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 56px}.mut{color:var(--mut)}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op button{min-height:48px;padding:8px 16px;border-radius:16px;background:var(--soft);font-weight:600}.op button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
+svg.f{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="ini">
+<p style="margin-bottom:22px"><a href="../" style="color:var(--ac);font-weight:600;display:inline-block;padding:8px 0">Club Tengen</a></p>
+<style>
+.cab{display:grid;gap:32px 56px;grid-template-columns:minmax(0,1fr);align-items:center}@media(min-width:820px){.cab{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.cab form{display:grid;gap:22px;margin-top:26px}.cab fieldset{border:0;margin:0;padding:0}.cab legend{padding:0;margin-bottom:8px;font-weight:600}
+.ir{min-height:60px;border-radius:20px;background:var(--ink);color:var(--bg);font-size:18px;font-weight:650}
+.mano{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:var(--ac);border-radius:28px;padding:clamp(16px,4vw,28px)}.mano>div{border-radius:12px;overflow:hidden}.mano>div:nth-child(odd){transform:translateY(10px)}.mano>div:nth-child(even){transform:translateY(-10px)}
+</style>
+<div class="cab">
+<div><h1>Tengen Juegos</h1><p class="mut" style="margin-top:12px;font-size:19px">Variantes de Go para tu tablero. El reloj pone las sorpresas.</p>
+<form id="cfg">
+<fieldset><legend>Juego</legend><div class="op" id="juegos"></div><p id="de" style="margin-top:10px"></p></fieldset>
+<fieldset><legend>Tiempo por jugador, más 3 períodos de 30 s</legend><div class="op" id="tiempos"></div></fieldset>
+<fieldset><legend>Tablero</legend><div class="op" id="tableros"></div><p class="mut" id="ritmo" style="margin-top:8px;font-size:15px"></p></fieldset>
+<fieldset id="fgr"><legend>Cartas en el mazo</legend><div class="op" id="grupos"></div></fieldset>
+<button class="ir" id="ir">Repartir y empezar</button><p id="mal" role="alert"></p>
+</form></div>
+<div id="arte" aria-hidden="true"></div>
+</div>
+<style>.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 36px;margin-top:18px}.reg p{margin-top:4px;color:var(--mut)}</style>
+<section style="margin-top:64px"><h2>Cómo se juega</h2><div class="reg" id="reg"></div></section>
+<style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin:14px 0 36px}.carta{background:var(--soft);border-radius:18px;padding:10px 10px 14px}.carta svg{border-radius:10px}.carta b{display:block;margin-top:10px;font-weight:650;line-height:1.2}.carta small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--mut)}</style>
+<section style="margin-top:64px" id="cartas"><h2>Todas las cartas</h2><div id="gal" style="margin-top:22px"></div></section>
+</main>
+
+<style>
+#arte .mapa{max-width:420px;margin:0 auto}#arte svg{border-radius:20px}
+#jg{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);z-index:5}
+.lado{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;width:100%;height:100%;overflow:hidden}
+#l0{background:#15191c;color:#fff}#l1{background:#eceff1;color:#15191c;transform:rotate(180deg)}
+.lado:not(.on){opacity:.5}.lado.on{box-shadow:inset 0 0 0 6px #0b9c74}.lado.con{background:#ffd479!important;color:#15191c!important;box-shadow:inset 0 0 0 6px #b3122b}
+.lado .h{font-size:clamp(56px,19vw,120px);line-height:.95;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.lado.con .h{font-size:44px}
+.lado.zon.on{box-shadow:inset 0 0 0 6px #e0523f}.lado .ac.m svg{width:min(48vw,27vh,320px)}.lado .q{font-size:17px;font-weight:600}.lado .ac{display:flex;align-items:center;gap:18px;text-align:left}.lado .ac svg{width:min(38vw,24vh,210px);border-radius:14px}.lado .ac strong{display:block;font-size:26px;line-height:1.1}
+.ran{display:flex;gap:8px}.ran i{width:38px;height:38px;border-radius:9px;background:#0b7a5b;overflow:hidden;display:block;font-style:normal}.ran i.u{opacity:.55}.ran i.x{opacity:.25}
+.cen{display:flex;justify-content:center;gap:8px;padding:8px}.cen button{min-height:48px;padding:6px 18px;border-radius:14px;background:var(--soft);font-weight:600}
+#map{flex:0 0 100%}#map svg{width:min(100%,43dvh);margin:0 auto;border-radius:18px}.jz .cen{flex-wrap:wrap}.jz .lado{gap:6px}.jz .lado .h{font-size:clamp(56px,17vw,96px)}.lado .zt{font-size:19px;font-weight:650;line-height:1.2;text-align:center}.lado.zon .zt{background:#c22a1a;color:#fff;border-radius:14px;padding:7px 16px}
+@media(max-height:720px) and (orientation:portrait){.jz #map svg{width:min(100%,41dvh)}.jz .lado{padding:8px;gap:3px}.jz .lado .h{font-size:46px}.lado .zt{font-size:16px}.lado.zon .zt{padding:4px 12px}}
+@media(min-width:820px) and (orientation:landscape){#jg.jz{grid-template:minmax(0,1fr)/1fr auto 1fr}.jz #l0{order:0}.jz .cen{order:1!important;grid-column:auto!important;align-content:center;width:min(48vw,76vh)}#map svg{width:100%}#jg{grid-template:minmax(0,1fr) auto/1fr 1fr}#l1{transform:none;order:2}#l0{order:1}.cen{order:3;grid-column:1/-1}.lado .h{font-size:120px}}
+</style>
+<div id="jg" hidden><button class="lado" id="l1"></button><div class="cen"><div id="map" hidden></div><button id="pau">Pausar</button><button id="noc">No cabe</button><button id="sal">Salir</button></div><button class="lado" id="l0"></button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),NOMBRE=['Negro','Blanco'],PER=30000;
+// Formas: puntos como xy. g: piedras. p: propuesta propia
+const F=[
+[2,'Nobi','Extensión','00 10'],[2,'Kosumi','Diagonal','00 11'],[2,'Ikken tobi','Salto de uno','00 20'],[2,'Niken tobi','Salto de dos','00 30'],[2,'Keima','Salto de caballo','00 21'],[2,'Ogeima','Caballo largo','00 31'],
+[3,'Tres en línea','','00 10 20'],[3,'Tres en diagonal','','00 11 22'],[3,'Triángulo vacío','','00 01 11'],[3,'Boca','Tres en V','00 20 11'],[3,'J pequeña','','00 10 21'],[3,'Cabeza de perro','','00 02 21'],[3,'Cabeza de caballo','','00 02 31'],[3,'Triángulo grande','','00 20 02'],
+[4,'Cuatro en línea','','00 10 20 30'],[4,'Ponnuki','','10 01 21 12'],[4,'Bambú','Takefu','00 10 02 12'],[4,'Dango','Bloque de 2x2','00 10 01 11'],[4,'Cuadrado grande','','00 20 02 22'],[4,'L','','00 10 20 01'],[4,'Pirámide','','10 01 11 12'],[4,'J','','00 10 21 12'],[4,'S','','00 10 11 21'],
+[5,'Cinco en línea','','00 10 20 30 40'],[5,'Cruz','','10 01 11 21 12'],[5,'Cinco del dado','','00 20 11 02 22'],[5,'Cinco gordo','2x2 más una','00 10 01 11 20'],[5,'Escalera','','00 01 11 12 22']
+].map((a,i)=>({id:i,g:a[0],n:a[1],d:a[2],P:a[3].split(' ').map(x=>[+x[0],+x[1]])}));
+const T=F,de=id=>T.find(c=>c.id===id);
+function dib(c,col){
+ const w=Math.max(...c.P.map(p=>p[0])),h=Math.max(...c.P.map(p=>p[1])),n=Math.max(w,h,2)+3,ox=Math.floor((n-1-w)/2),oy=Math.floor((n-1-h)/2);let l='';for(let i=0;i<n;i++)l+=`M${i+.5} 0V${n}M0 ${i+.5}H${n}`;
+ return`<svg class="f" viewBox="0 0 ${n} ${n}" aria-hidden="true"><rect width="${n}" height="${n}" fill="var(--tb)"/><path d="${l}" stroke="var(--tl)" stroke-width=".05"/>${c.P.map(p=>`<circle cx="${p[0]+ox+.5}" cy="${p[1]+oy+.5}" r=".46" fill="${col?'#fff':'#15191c'}" stroke="#15191c" stroke-width=".05"/>`).join('')}</svg>`}
+// Tablero con la zona o el punto. gira: visto desde el lado de Blanco
+const LET='ABCDEFGHJKLMNOPQRST',HO={9:[2,4,6],13:[3,6,9],19:[3,9,15]};
+function mapa(N,{z,p,dos},gira,col){const M=dos?N*(N>9?.13:.19):N>9?N*.105:1.6,A=N-1+2*M,X=v=>(gira?N-1-v:v)+M,e=N>13?2:1;let l='',o='';for(let i=0;i<N;i++){l+=`M${i+M} ${M}V${N-1+M}M${M} ${i+M}H${N-1+M}`;if(i%e===0){const t=`font-size="${N/15}" font-weight="650" text-anchor="middle" fill="#4a3208" font-family="Geist,system-ui,sans-serif"`;o+=`<text x="${X(i)}" y="${gira?M*.6:A-M*.28}" ${t}>${LET[i]}</text><text x="${gira?A-M*.42:M*.42}" y="${X(i)+N/40}" ${t}>${N-i}</text>`;if(dos){const g=(x,y,v)=>`<text transform="translate(${x} ${y}) rotate(180)" ${t}>${v}</text>`;o+=g(X(i),M*.4,LET[i])+g(A-M*.42,X(i)-N/40,N-i)}}}
+ for(const x of HO[N])for(const y of HO[N])if(N===19||(x===N>>1)===(y===N>>1))o+=`<circle cx="${x+M}" cy="${y+M}" r=".13" fill="#4a3208"/>`;
+ if(z){const x=Math.min(X(z.x),X(z.x+z.w-1))-.5,y=Math.min(X(z.y),X(z.y+z.h-1))-.5;o+=`<rect x="${x}" y="${y}" width="${z.w}" height="${z.h}" rx=".3" fill="#c22a1ab8" stroke="#8f1408" stroke-width=".14"/><path d="M${x+.5} ${y+.5}l${z.w-1} ${z.h-1}M${x+z.w-.5} ${y+.5}l${1-z.w} ${z.h-1}" stroke="#fff" stroke-width=".28" stroke-linecap="round"/>`}
+ if(p)o+=`<circle cx="${X(p[0])}" cy="${X(p[1])}" r="${N>13?1.3:.95}" fill="none" stroke="#c22a1a" stroke-width="${N>13?.4:.26}"/><circle cx="${X(p[0])}" cy="${X(p[1])}" r=".47" fill="${col?'#fff':'#15191c'}" stroke="#15191c" stroke-width=".06"/>`;
+ return`<svg class="f" viewBox="0 0 ${A} ${A}" aria-hidden="true"><rect width="${A}" height="${A}" fill="var(--tb)"/><path d="${l}" stroke="var(--tl)" stroke-width="${N/260}"/>${o}</svg>`}
+const nom=(N,p)=>LET[p[0]]+(N-p[1]);
+const JU={c:{n:'Go con cartas',d:'Cada jugador recibe 5 formas al azar y el reloj dice cuándo jugarlas.',b:'Repartir y empezar',r:[['Espera tu carta','Sale cada cierta cantidad de jugadas tuyas, con variación al azar. Si juegas lento, sale antes por tiempo: las 5 aparecen antes de gastar el 80%.'],['Juega la forma completa','Todas sus piedras van juntas, en puntos vacíos. Puedes girarla o reflejarla. Las capturas se revisan al final.'],['Si no cabe, se pierde','Toca «No cabe» y haz una jugada normal.'],['Reparto parejo','Ambos reciben cartas con la misma cantidad de piedras, pero con formas distintas.']]},
+z:{n:'Zona prohibida',d:'El reloj cierra una parte del tablero. Durante 3 turnos de cada uno, nadie puede jugar ahí.',b:'Empezar',r:[['Aparece la zona','Sale en un momento sorpresa y cambia siempre de lugar y de tamaño. El dibujo queda al centro del celular, con coordenadas para ambos lados.'],['Nadie juega adentro','Ni para capturar, ni para salvarse de un atari. Las piedras que ya estaban siguen en juego.'],['Sí se puede capturar desde afuera','Si la última libertad está fuera de la zona, la captura vale.'],['Se abre sola','Cada uno juega 3 turnos y el reloj avisa que se abrió. Después viene otra, y así hasta el final.']]},
+o:{n:'Punto obligado',d:'En momentos sorpresa, el reloj le dice a cada uno un punto donde tiene que jugar sí o sí.',b:'Empezar',r:[['Juega donde dice el reloj','Tu turno muestra el punto marcado y su coordenada. Esa es tu jugada, te guste o no.'],['Si está ocupado','Toca «Ocupado» y juega donde quieras. Lo mismo si la jugada es ilegal.'],['Les toca a los dos, nunca seguido','Primero a uno y, varios turnos después, al otro. Quién parte es al azar.'],['Puntos equivalentes','Los dos puntos están a la misma altura del borde, pero en otra parte del tablero. Nunca salen en la primera línea.']]}};
+// Jugadas de cada uno entre un aviso y el siguiente, y su variación. t: tamaño mínimo y máximo de la zona
+const AV={z:{9:[3,1],13:[5,2],19:[8,3]},o:{9:[4,1],13:[6,2],19:[9,3]}},TZ={9:[3,5],13:[4,7],19:[6,10]};
+const G=[[2,'2 piedras'],[3,'3 piedras'],[4,'4 piedras'],[5,'5 piedras']],TI=[5,10,15,20,1];
+// Cada cuántas jugadas propias sale una carta, y cuánto puede variar
+const RIT={9:[3.5,1],13:[8,2],19:[16,4]};
+let cfg={j:'c',min:10,tab:9,gr:[2,3,4,5]},S=null,ant=0,audio=null;
+try{const x=JSON.parse(localStorage.getItem('tj-cfg'));if(x&&TI.includes(x.min)&&Array.isArray(x.gr))cfg={...cfg,...x,j:JU[x.j]?x.j:'c',gr:x.gr.filter(g=>g>1&&g<6)}}catch{}
+
+const ARTE={c:`<div class="mano">${[4,15,9,16,26].map((i,k)=>`<div>${dib(F[i],k%2)}</div>`).join('')}</div>`,z:`<div class="mapa">${mapa(9,{z:{x:4,y:1,w:4,h:4}})}</div>`,o:`<div class="mapa">${mapa(9,{p:[2,3]})}</div>`};
+$('gal').innerHTML=G.map(([g,t])=>`<h3>${t}</h3><p class="mut">${g===5?'Propuestas de Tengen Juegos.':''}</p><div class="gal">${T.filter(c=>c.g===g).map(c=>`<div class="carta">${dib(c)}<b>${c.n}</b><small>${c.d}</small></div>`).join('')}</div>`).join('');
+function pintaCfg(){$('tiempos').innerHTML=TI.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===cfg.min}">${m===1?'1 min, para probar':m+' min'}</button>`).join('');$('tableros').innerHTML=[9,13,19].map(n=>`<button type="button" data-t="${n}" aria-pressed="${n===cfg.tab}">${n}x${n}</button>`).join('');const J=JU[cfg.j],[ri,rv]=(AV[cfg.j]||RIT)[cfg.tab];$('ritmo').textContent=cfg.j==='c'?`Una carta cada ${ri===3.5?'3 o 4':ri} jugadas tuyas, ${rv} más o menos.`:`${cfg.j==='z'?'Entre una zona y otra':'Entre un aviso y otro'} pasan de ${ri-rv} a ${ri+rv} jugadas de cada uno.`;
+$('juegos').innerHTML=Object.entries(JU).map(([k,x])=>`<button type="button" data-j="${k}" aria-pressed="${k===cfg.j}">${x.n}</button>`).join('');$('de').textContent=J.d;$('ir').textContent=J.b;$('arte').innerHTML=ARTE[cfg.j];$('fgr').hidden=$('cartas').hidden=cfg.j!=='c';$('reg').innerHTML=[['Pon el celular entre ambos','Negro toca su mitad al terminar su jugada y empieza a correr el tiempo de Blanco.'],...J.r].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');$('grupos').innerHTML=G.map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${cfg.gr.includes(g)}">${t}</button>`).join('')}
+$('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-g],[data-t],[data-j]');if(!b)return;if(b.dataset.m)cfg.min=+b.dataset.m;else if(b.dataset.t)cfg.tab=+b.dataset.t;else if(b.dataset.j)cfg.j=b.dataset.j;else{const g=+b.dataset.g;cfg.gr=cfg.gr.includes(g)?cfg.gr.filter(x=>x!==g):[...cfg.gr,g]}$('mal').textContent='';const k=b.dataset.j?`[data-j="${b.dataset.j}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:b.dataset.t?`[data-t="${b.dataset.t}"]`:`[data-g="${b.dataset.g}"]`;pintaCfg();document.querySelector(k).focus();try{localStorage.setItem('tj-cfg',JSON.stringify(cfg))}catch{}};
+
+// ---------- Reparto ----------
+const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32*n,mezcla=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.floor(azar(i--));[L[i],L[j]]=[L[j],L[i]]}return L};
+function reparte(){
+ const mazo=[{},{}],gr=[];for(const g of cfg.gr){const L=T.filter(c=>c.g===g).map(c=>c.id);mazo[0][g]=mezcla(L);mazo[1][g]=mezcla(L)}
+ for(let i=0;i<5;i++)gr.push(cfg.gr[Math.floor(azar(cfg.gr.length))]);
+ const total=cfg.min*60000;
+ // Cada carta cae al azar dentro de su quinta parte, entre el 5% y el 80% del tiempo propio
+ return[0,1].map(j=>({ms:total,per:3,p:PER,n:j?0:1,ult:-9,car:gr.map((g,i)=>{let k=mazo[j][g].findIndex((id,_,A)=>!(j&&S0[i]===id&&A.length>1));const id=mazo[j][g].splice(Math.max(0,k),1)[0];if(!j)S0[i]=id;const[c,v]=RIT[cfg.tab];return{id,en:total*(.05+.15*(i+.15+azar(.7))),tu:Math.max(2,Math.floor(c*(i+1))+Math.floor(azar(2*v+1))-v),e:0}})}))}
+const S0=[];
+$('cfg').onsubmit=e=>{e.preventDefault();if(cfg.j==='c'&&!cfg.gr.length){$('mal').textContent='Elige al menos un grupo de cartas.';return}
+ S={j:cfg.j,N:cfg.tab,ply:0,prox:0,debe:-1,us:[],total:cfg.min*60000,J:cfg.j==='c'?reparte():[0,1].map(()=>({ms:cfg.min*60000,per:3,p:PER,car:[]})),t:0,reloj:0,pausa:false,fin:''};if(S.j!=='c')proximo();ant=performance.now();try{audio??=new AudioContext();audio.resume()}catch{}abre()};
+const ent=(a,b)=>a+Math.floor(azar(b-a+1));
+function proximo(){const[c,v]=AV[S.j][S.N];S.prox=S.ply+ent(2*(c-v),2*(c+v))}
+function creaZona(){const[a,b]=TZ[S.N];let z;do{const w=ent(a,b),h=ent(a,b);z={w,h,x:ent(0,S.N-w),y:ent(0,S.N-h),q:6}}while(z.w*z.h>S.N*S.N*.28||z.w*z.h<S.N*S.N*.12||(S.uz&&Math.abs(S.uz.x-z.x)+Math.abs(S.uz.y-z.y)<S.N/4));S.z=S.uz=z}
+// Dos puntos a la misma altura del borde, elegidos entre las 8 simetrías, sin repetir los ya pedidos
+function creaPuntos(){const N=S.N,m=N-1,k=p=>p.join();for(let i=0;i<400;i++){const a=[ent(1,m-1),ent(1,m-1)],L=[[a[0],a[1]],[m-a[0],a[1]],[a[0],m-a[1]],[m-a[0],m-a[1]]].flatMap(p=>[p,[p[1],p[0]]]).filter(p=>k(p)!==k(a)&&!S.us.includes(k(p)));if(!L.length||S.us.includes(k(a)))continue;const b=L[ent(0,L.length-1)];S.us.push(k(a),k(b));S.par=[a,b];return}S.par=null}
+function avisa(){suena(660);setTimeout(()=>suena(990,.35),160);try{navigator.vibrate?.([120,60,200])}catch{}}
+function evento(){if(S.fin)return;if(S.j==='c')return carta(S.J[S.t]);
+ if(S.j==='z'){if(!S.z&&S.ply>=S.prox){creaZona();avisa()}return}
+ // De a uno: primero a quien esté de turno y, varios turnos después, al otro
+ if(!S.ob&&S.ply>=S.prox&&(S.debe<0||S.debe===S.t)){if(S.debe<0)creaPuntos();if(!S.par){S.prox=1e9;return}S.ob={i:S.t,p:S.par[S.debe<0?0:1],v:S.reloj};S.debe=S.debe<0?1-S.t:-1;avisa()}}
+function cumple(){S.ob=null;proximo()}
+const orden=()=>S.j==='o'&&S.ob?.i===S.t,frente=()=>!matchMedia('(min-width:820px) and (orientation:landscape)').matches;
+function abre(){$('jg').hidden=false;document.body.style.overflow='hidden';pinta();$('l'+S.t).focus();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}}
+function suena(f,d=.18){try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch{}}
+const reloj=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},act=j=>j.car.find(c=>c.e===1);
+function pinta(){
+ for(const i of[0,1]){const j=S.J[i],a=act(j),c=a&&de(a.id),on=S.t===i&&!S.fin,l=$('l'+i),o=on&&orden()&&S.ob.p,z=!S.fin&&S.z,gi=i===1&&frente();l.className='lado'+(on?' on':'')+((c||o)&&on?' con':'')+(z?' zon':'');
+  const q=z?Math.ceil((z.q-(on?0:1))/2):0;
+  const hora=j.ms>0?reloj(j.ms):reloj(j.p),estado=S.fin&&S.t===i?'Perdió por tiempo':S.pausa&&on?'En pausa':j.ms>0?NOMBRE[i]:`${NOMBRE[i]}, byo-yomi: ${j.per===1?'último período':`quedan ${j.per}`}`;
+  const h=`${o?`<span class="ac m">${mapa(S.N,{p:o},gi,i)}<span><strong>${nom(S.N,o)}</strong>Juega aquí sí o sí.</span></span>`:''}${c?`<span class="ac">${dib(c,i)}<span><strong>${c.n}</strong>${'Juega esta forma ahora. Puedes girarla.'}</span></span>`:''}<span class="h">${hora}</span><span class="q">${estado}</span>${S.j==='z'&&!S.fin?`<span class="zt">${z?(q?`Zona prohibida: ${q===1?'1 turno':q+' turnos'}`:'Se abre en tu próximo turno'):'Tablero libre'}</span>`:''}<span class="ran">${j.car.map(x=>`<i class="${x.e===2?'u':x.e===3?'x':''}">${x.e?dib(de(x.id),i):''}</i>`).join('')}</span>`;
+  if(l._h!==h){l.innerHTML=h;l._h=h;l.setAttribute('aria-label',`${NOMBRE[i]}, ${hora}. ${c?'Carta: '+c.n+'. ':''}${o?'Juega en '+nom(S.N,o)+'. ':''}${z?`Zona prohibida: de ${nom(S.N,[z.x,z.y+z.h-1])} a ${nom(S.N,[z.x+z.w-1,z.y])}. `:''}${on?'Toca al terminar tu jugada':''}`)}}
+ $('noc').hidden=S.j==='z';$('jg').className=S.j==='z'?'jz':'';$('map').hidden=S.j!=='z';if(S.j==='z'){const m=mapa(S.N,{z:S.z,dos:frente()});if($('map')._h!==m)$('map').innerHTML=$('map')._h=m}$('noc').textContent=S.j==='o'?'Ocupado':'No cabe';$('noc').disabled=!(act(S.J[S.t])||orden())||!!S.fin;$('noc').style.opacity=$('noc').disabled?.4:1;$('pau').hidden=!!S.fin;$('pau').textContent=S.pausa?'Seguir':'Pausar'}
+function paso(){
+ if(!S)return;const n=performance.now(),d=n-ant;ant=n;if(S.pausa||S.fin)return;S.reloj+=d;const j=S.J[S.t];
+ if(j.ms>0){j.ms-=d;if(j.ms<=0){j.p=PER+j.ms;j.ms=0;suena(440,.4)}
+ }
+ else{const a=Math.ceil(j.p/1000);j.p-=d;while(j.p<=0&&j.per){j.per--;j.p+=PER;if(j.per)suena(440,.4)}if(!j.per){j.p=0;S.fin='t';suena(220,.8)}else if(Math.ceil(j.p/1000)!==a&&a<=10)suena(880,.06)}
+ evento();pinta()}
+// La carta sale por jugadas o por tiempo, lo que ocurra primero. Por jugadas, nunca en dos turnos seguidos.
+function carta(j){if(S.fin||act(j))return;const u=S.total-j.ms,c=j.car.find(x=>!x.e);if(!c||!(u>=c.en||(j.n>=c.tu&&j.n-j.ult>1)))return;
+ c.e=1;c.v=S.reloj;j.ult=j.n;avisa()}
+setInterval(paso,100);
+function toca(i){if(!S||S.fin||S.pausa||S.t!==i)return;paso();if(S.fin)return;const j=S.J[i],a=act(j);if(a&&S.reloj-a.v>700)a.e=2; // si salió justo al tocar, queda para el turno siguiente
+ if(orden()&&S.reloj-S.ob.v>700)cumple();
+ S.ply++;let abrio=0;if(S.z&&!--S.z.q){S.z=null;proximo();abrio=1}
+ j.p=PER;S.t=1-i;S.J[S.t].n++;suena(abrio?784:520,abrio?.4:.05);evento();pinta();$('l'+S.t).focus({preventScroll:true})}
+$('l0').onclick=()=>toca(0);$('l1').onclick=()=>toca(1);
+$('pau').onclick=()=>{S.pausa=!S.pausa;pinta()};$('noc').onclick=()=>{const a=act(S.J[S.t]);if(a)a.e=3;if(orden())cumple();pinta()};
+let seguro=0;$('sal').onclick=()=>{if(!S.fin&&!seguro){seguro=setTimeout(()=>{seguro=0;$('sal').textContent='Salir'},3000);$('sal').textContent='¿Terminar?';return}clearTimeout(seguro);seguro=0;$('sal').textContent='Salir';S=null;$('jg').hidden=true;document.body.style.overflow='';scrollTo(0,0)};
+pintaCfg();
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
