@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="Club Tengen">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap">
 <style>
-.pg{--bg:#fff;--ink:#15191c;--mut:#59646d;--soft:#fff;--c1:#0b7a5b;--t1:#fff;--c2:#f8e6bf;--t2:#4a3204;--c3:#dfe6fb;--t3:#22336f;--c4:#d7eee5;--t4:#0b4735;--c5:#fbdccf;--t5:#6b2a12;--c6:#ebdcf8;--t6:#4b1f6b;--c7:#f4d9a6;--t7:#4a3204;--c8:#ffdbe0;--t8:#74162c;--foco:#0b7a5b;
+.pg{--bg:#fff;--ink:#15191c;--mut:#59646d;--soft:#fff;--h1:#0b7a5b;--ht:#fff;--j1:#fbd9c9;--j2:#fde9e0;--jt:#6b2a12;--e1:#e6d3f7;--e2:#f1e6fb;--et:#4b1f6b;--g1:#d3defb;--g2:#e5ecfd;--gt:#22336f;--foco:#0b7a5b;
 position:relative;min-height:100vh;box-sizing:border-box;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;padding:18px 18px 32px}
-.pg.noche{--bg:#161a2b;--ink:#f2f4ff;--mut:#c3c9e4;--c1:#ffd479;--t1:#161a2b;--c2:#b9c4ff;--t2:#161a2b;--c3:#7fe0cf;--t3:#161a2b;--c4:#f2f4ff;--t4:#161a2b;--c5:#ffb28c;--t5:#161a2b;--c6:#dcb8ff;--t6:#161a2b;--c7:#eec88a;--t7:#161a2b;--c8:#ff9fb0;--t8:#161a2b;--foco:#f2f4ff}
+.pg.noche{--bg:#161a2b;--ink:#f2f4ff;--mut:#c3c9e4;--h1:#ffd479;--ht:#161a2b;--j1:#ffb28c;--j2:#ffc8ad;--jt:#161a2b;--e1:#d3aaff;--e2:#e2c8ff;--et:#161a2b;--g1:#a9b7ff;--g2:#c6cfff;--gt:#161a2b;--foco:#f2f4ff}
 body{margin:0}
 .pg main{position:relative;max-width:860px;margin:0 auto}
 .foto{display:block;width:100%;height:min(190px,46vw);object-fit:cover;object-position:2% 50%;border-radius:28px}
@@ -32,13 +32,17 @@ body{margin:0}
 .pg h1{margin:24px 0 0;font-size:46px;line-height:1;font-weight:650;letter-spacing:-.045em}
 .pg h1 span{display:block}
 .pg p{margin:10px 0 22px;font-size:17px;line-height:1.4;color:var(--mut)}
-.pg nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pg nav a{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:176px;box-sizing:border-box;padding:16px;border-radius:24px;text-decoration:none;transition:transform .15s}
+.pg nav{display:grid;gap:22px}.pg nav section{display:grid;grid-template-rows:auto 1fr}
+.pg nav h2{margin:0 0 10px;font-size:19px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
+.pg nav div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg nav a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:142px;box-sizing:border-box;padding:16px;border-radius:24px;text-decoration:none;transition:transform .15s}
 .pg nav a:hover{transform:translateY(-4px)}
-.pg nav a:nth-child(1){background:var(--c2);color:var(--t2)}.pg nav a:nth-child(2){background:var(--c3);color:var(--t3)}.pg nav a:nth-child(3){background:var(--c4);color:var(--t4)}.pg nav a:nth-child(4){background:var(--c5);color:var(--t5)}.pg nav a:nth-child(5){background:var(--c7);color:var(--t7)}.pg nav a:nth-child(6){background:var(--c6);color:var(--t6)}.pg nav a:nth-child(7){background:var(--c8);color:var(--t8)}.pg nav a:nth-child(8){background:var(--c1);color:var(--t1)}.pg nav a:nth-child(n+7){grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:18px}
+.pg nav .an{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:18px;min-height:92px}
+.hoy a{background:var(--h1);color:var(--ht)}.pg .hoy .an{min-height:112px}.pg .hoy strong{font-size:25px}.pg .hoy small{font-size:15px}.pg .hoy svg{width:54px;height:54px}
+.jug a{background:var(--j2);color:var(--jt)}.jug .an{background:var(--j1)}.est a{background:var(--e2);color:var(--et)}.est a:first-child{background:var(--e1)}.chi a{background:var(--g2);color:var(--gt)}.chi a:first-child{background:var(--g1)}
 .sit{display:grid;justify-items:center;gap:10px;margin-top:24px}.sit a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;min-width:172px;padding:8px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.sit svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pg nav svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pg nav a:nth-child(n+7){min-height:96px}.pg nav strong{display:block;font-size:20px;line-height:1.12;font-weight:650;letter-spacing:-.02em}
+.pg nav strong{display:block;font-size:20px;line-height:1.12;font-weight:650;letter-spacing:-.02em}
 .pg nav small{display:block;margin-top:5px;font-size:14px;line-height:1.3}
 .instalar{display:block;width:100%;min-height:56px;margin-top:32px;padding:12px 16px;border:0;border-radius:20px;background:var(--ink);color:var(--bg);font:600 17px/1.3 Geist,system-ui,sans-serif;cursor:pointer}.instalar[hidden],.pasos[hidden]{display:none}
 .compartir{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-top:12px}.instalar[hidden]~.compartir{margin-top:32px}
@@ -48,7 +52,7 @@ body{margin:0}
 .hoja .cerrar{min-height:48px;margin-top:8px;padding:8px 20px;border:0;background:none;color:var(--ink);font:600 16px Geist,system-ui,sans-serif;cursor:pointer}
 .pg .pasos{margin:12px 0 0;color:var(--ink)}
 .pg :is(a,button):focus-visible{outline:3px solid var(--foco);outline-offset:3px}
-@media(min-width:700px){.pg{padding-top:32px}.foto{height:218px}.pg nav{grid-template-columns:repeat(3,minmax(0,1fr))}.pg h1 span{display:inline}.pg nav a:nth-child(-n+6){min-height:200px}.cielo svg{width:1700px;height:1700px;left:calc(50% - 850px);top:-760px}}
+@media(min-width:700px){.pg{padding-top:32px}.foto{height:218px}.pg nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.hoy,.jug{grid-column:1/-1}.pg .jug div{grid-template-columns:repeat(3,minmax(0,1fr))}.pg .jug .an{grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;min-height:142px}.pg h1 span{display:inline}.cielo svg{width:1700px;height:1700px;left:calc(50% - 850px);top:-760px}}
 @media(prefers-reduced-motion:reduce){.pg *{transition:none!important}}
 </style>
 </head>
@@ -61,14 +65,10 @@ body{margin:0}
 <h1><span>Club Tengen</span> <span>de Go</span></h1>
 <p>Todo lo del club, a un toque.</p>
 <nav aria-label="Enlaces del club">
-<a href="https://biblioteca-go.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM7 6h4v14H7zM12 7.200l3.700-1 3.600 13-3.800 1zM3 16h4M7 16h4"/></svg><span><strong>Biblioteca Tengen</strong><small>Elige un libro y llévatelo</small></span></a>
-<a href="https://kamelotusky.github.io/Ranking-Go-Chile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V5h6v15M15 20v-10h6v10M2 20h20"/></svg><span><strong>Ranking de Chile</strong><small>Jugadores, torneos y ligas</small></span></a>
-<a href="https://kifu-torneos.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span><strong>KifuCL</strong><small>Registra tu partida con la cámara</small></span></a>
-<a href="https://kifu-torneos.kamelotusky.workers.dev/archivo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM4.5 9v11h15V9M9.5 13h5"/></svg><span><strong>Archivo de Partidas</strong><small>Revisa partidas de torneos y clubes</small></span></a>
-<a href="josekis/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h17v17M3 9.500h17M3 15h17M9 4v17M14.500 4v17"/><circle cx="14.500" cy="9.500" r="2.300" fill="currentColor"/><circle cx="9" cy="15" r="2.300" fill="var(--c7)"/></svg><span><strong>Tengen Josekis</strong><small>Diccionario de josekis</small></span></a>
-<a href="juegos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h11.500v15H8zM8 7.500 4 8.600l3 11.900 1-.3"/><circle cx="12" cy="10" r="1.500" fill="currentColor"/><circle cx="15.500" cy="14" r="1.500" fill="currentColor"/></svg><span><strong>Tengen Juegos</strong><small>Variantes de Go con reloj</small></span></a>
-<a href="tsumego/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h17v17M3 9.500h17M3 15h17M9 4v17M14.500 4v17"/><circle cx="9" cy="9.500" r="2.300" fill="currentColor"/><circle cx="14.500" cy="9.500" r="2.300" fill="var(--c8)"/><circle cx="14.500" cy="15" r="2.300" fill="currentColor"/></svg><span><strong>Tsumego del Día</strong><small>Tres problemas nuevos cada día</small></span></a>
-<a href="reloj/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3 2M9.5 2h5M12 2v2.5"/></svg><span><strong>Reloj</strong><small>Para cualquier partida</small></span></a>
+<section class="hoy" aria-labelledby="t-hoy"><h2 id="t-hoy">Hoy</h2><div><a class="an" href="tsumego/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h17v17M3 9.500h17M3 15h17M9 4v17M14.500 4v17"/><circle cx="9" cy="9.500" r="2.300" fill="currentColor"/><circle cx="14.500" cy="9.500" r="2.300" fill="var(--h1)"/><circle cx="14.500" cy="15" r="2.300" fill="currentColor"/></svg><span><strong>Tsumego del Día</strong><small>Tres problemas nuevos cada día</small></span></a></div></section>
+<section class="jug" aria-labelledby="t-jug"><h2 id="t-jug">Jugar</h2><div><a class="an" href="https://kifu-torneos.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span><strong>KifuCL</strong><small>Registra tu partida con la cámara</small></span></a><a href="reloj/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3 2M9.5 2h5M12 2v2.5"/></svg><span><strong>Reloj</strong><small>Para cualquier partida</small></span></a><a href="juegos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h11.500v15H8zM8 7.500 4 8.600l3 11.900 1-.3"/><circle cx="12" cy="10" r="1.500" fill="currentColor"/><circle cx="15.500" cy="14" r="1.500" fill="currentColor"/></svg><span><strong>Tengen Juegos</strong><small>Variantes de Go con reloj</small></span></a></div></section>
+<section class="est" aria-labelledby="t-est"><h2 id="t-est">Estudiar</h2><div><a href="josekis/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h17v17M3 9.500h17M3 15h17M9 4v17M14.500 4v17"/><circle cx="14.500" cy="9.500" r="2.300" fill="currentColor"/><circle cx="9" cy="15" r="2.300" fill="var(--e1)"/></svg><span><strong>Tengen Josekis</strong><small>Diccionario de josekis</small></span></a><a href="https://biblioteca-go.kamelotusky.workers.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM7 6h4v14H7zM12 7.200l3.700-1 3.600 13-3.800 1zM3 16h4M7 16h4"/></svg><span><strong>Biblioteca Tengen</strong><small>Elige un libro y llévatelo</small></span></a></div></section>
+<section class="chi" aria-labelledby="t-chi"><h2 id="t-chi">Go en Chile</h2><div><a href="https://kamelotusky.github.io/Ranking-Go-Chile/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7h6v7M9 20V5h6v15M15 20v-10h6v10M2 20h20"/></svg><span><strong>Ranking de Chile</strong><small>Jugadores, torneos y ligas</small></span></a><a href="https://kifu-torneos.kamelotusky.workers.dev/archivo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM4.5 9v11h15V9M9.5 13h5"/></svg><span><strong>Archivo de Partidas</strong><small>Revisa partidas de torneos y clubes</small></span></a></div></section>
 </nav>
 <div class="sit"><a href="https://www.clubtengen.cl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg>Club Tengen</a>
 <a href="https://www.instagram.com/clubtengen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.200"/></svg>Instagram</a></div>
