@@ -51,6 +51,8 @@ function nucleo(b,n){let m,x;if(m=fm('(Black|White) must have the ladder for (Bl
   if(!c&&es!==', ')for(let i=b.indexOf(' ');i>0&&i<z.index&&!c;i=b.indexOf(' ',i+1)){const S=suj(b.slice(0,i));if(S){const v=vp(t,S[1],S[0]);if(v)c=v}}if(c)return a+es+c}
  return null}
 const cache=new Map();
+// Traducciones hechas a mano: {frase original: frase en español}
+export function agrega(o){for(const k in o)cache.set(k,o[k])}
 export function frase(s){s=s.trim();if(cache.has(s))return cache.get(s);let r=null;const fin=s.match(/[.!?…]+$/)?.[0]||'',b=s.slice(0,s.length-fin.length).trim();
  if(!/[A-Za-z]{2}/.test(b.replace(new RegExp(R,'g'),''))&&!new RegExp(R).test(b))r=s;
  else{const k=[s,b,may(b)].find(k=>tiene(D.FIJO,k));if(k)r=/[.!]$/.test(D.FIJO[k])?D.FIJO[k]:D.FIJO[k]+(fin||'.');else{r=nucleo(b,0);if(r)r=may(r)+(fin||'.')}}
