@@ -1,0 +1,17 @@
+{
+ "name": "Tsumego del Día",
+ "short_name": "Tsumego",
+ "description": "Tres problemas de Go cada día, de 15 kyu a 1 dan.",
+ "lang": "es-CL",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0b7a5b",
+ "icons": [
+  {"src": "tsumego-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "tsumego-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "tsumego-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
