@@ -21,7 +21,7 @@ Todas las secuencias se pueden girar o reflejar.]
 (;B[pe]N[Diagonal de Shusaku]C[La diagonal de Shusaku: sólida, sin prisa. Impide que Blanco presione desde arriba y prepara una pinza.])
 (;B[pf]N[Salto de caballo]C[Negro se va por el lado derecho con ligereza.];W[qc]C[Blanco se pega por abajo para asentarse en la esquina.];B[rc];W[pd];B[qe];W[qb];B[qj]C[Blanco tiene base en la esquina y Negro se extiende por el borde.])
 (;B[mc]N[Pinza baja de un punto]C[Pinza severa: empieza una pelea. Conviene leerla bien antes de jugarla.])
-(;B[ld]N[Pinza alta de dos puntos]C[Pinza flexible, con muchas variantes. Para estudiarla a fondo, abre el diccionario de Kogo.]))
+(;B[ld]N[Pinza alta de dos puntos]C[Pinza flexible, con muchas variantes. Están en el diccionario de Kogo.]))
 (;W[od]N[Aproximación alta]C[Blanco se aproxima por arriba y mira más al centro que al borde.]
 (;B[oc]N[Pegarse por abajo]C[Negro se pega por abajo: asegura la esquina.]
 (;W[nc];B[pc]C[Negro retrocede y conecta.]
@@ -29,7 +29,7 @@ Todas las secuencias se pueden girar o reflejar.]
 (;W[md]N[Conexión colgante]C[Blanco deja una conexión colgante, más ligera. Se puede extender un punto más lejos, pero queda con algo de aji.];B[qf];W[ic]C[Blanco llega más lejos que con la conexión sólida.]))
 (;W[pd]N[Avalancha]C[Blanco empuja y empieza la avalancha, una de las familias más complicadas.];B[pc];W[qe]
 (;B[nd]N[Avalancha chica]C[La avalancha chica: Negro juega hane y corta la salida. Hay que leer con cuidado lo que sigue.])
-(;B[nc]N[Avalancha grande]C[Negro se estira en vez de jugar hane.];W[nd];B[md]C[La avalancha grande. Tiene decenas de ramas: están en el diccionario de Kogo.])))
+(;B[nc]N[Avalancha grande]C[Negro se estira en vez de jugar hane.];W[nd];B[md]C[La avalancha grande. Tiene decenas de ramas. Están en el diccionario de Kogo.])))
 (;B[pf]N[Salto de caballo]C[Negro acepta la aproximación y se desarrolla por la derecha.];W[qc]C[Blanco se pega por abajo para tomar base.];B[rc];W[pc];B[re]C[Negro protege el corte.];W[kc]C[Blanco se extiende por arriba. Tranquilo y parejo.])
 (;B[qg]N[Extensión de dos puntos]C[Más ancho y bajo que el salto de caballo: toma más borde.];W[qc];B[rc];W[pc];B[re];W[kc]C[La misma forma, con Negro un paso más lejos en el borde derecho.])
 (;B[ld]N[Pinza alta de dos puntos]C[Pinza de pelea. De aquí sale la «espada mágica de Muramasa», famosa por lo difícil. Está en el diccionario de Kogo.]))
@@ -38,7 +38,7 @@ Todas las secuencias se pueden girar o reflejar.]
 (;B[qc]N[San-san (3-3)]C[El 3-3 toma la esquina de una sola vez, pero queda bajo.];W[pd]N[Golpe de hombro]C[Blanco presiona desde el 4-4 y construye influencia.];B[qd]C[Negro empuja por el lado que le interesa.];W[pe];B[ob]C[Negro se desliza por el otro lado.];W[md];B[rf];W[ph]C[Negro tiene la esquina viva y Blanco una muralla con dos saltos. Resultado parejo.])
 (;B[oc]N[Mokuhazushi (5-3)]C[El 5-3 renuncia a la esquina a cambio de desarrollo por el borde.];W[qd]N[Entrada al 3-4]C[Blanco ocupa el 3-4, la entrada más común.]
 (;B[pe]N[Presionar]C[Negro presiona desde arriba y busca influencia.];W[qe]C[Blanco se arrastra por la tercera línea.];B[pf];W[qg]C[Blanco salta adelante para no seguir empujado.];B[jc]C[Negro se extiende: tiene un marco por arriba y Blanco tiene la esquina y el borde.])
-(;B[pf]N[Taisha]C[La taisha, conocida por «sus mil variantes». Mejor estudiarla antes de jugarla: está en el diccionario de Kogo.]))
+(;B[pf]N[Taisha]C[La taisha, conocida por «sus mil variantes». Mejor estudiarla antes de jugarla. Está en el diccionario de Kogo.]))
 (;B[od]N[Takamoku (5-4)]C[El 5-4 mira al centro y al borde, y deja la esquina para después.]
 (;W[qd]N[Entrada al 3-4]C[Blanco toma el 3-4.];B[qc]N[Pegarse por abajo]C[Negro se pega por abajo.];W[rc];B[pc]C[Negro conecta en la esquina.];W[re]C[Blanco protege el corte.];B[kc]C[Negro se extiende. Simple y parejo.])
 (;W[qc]N[Entrada al 3-3]C[Blanco entra al 3-3, más bajo y más seguro.];B[qe]C[Negro encierra desde arriba.];W[oc];B[nd];W[re]C[Blanco sale por el otro lado y vive con holgura.];B[qf];W[nc];B[md]C[Negro queda con influencia a los dos lados. Sirve si tiene piedras que la aprovechen.]))
