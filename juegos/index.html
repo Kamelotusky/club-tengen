@@ -41,6 +41,7 @@ svg.f{display:block;width:100%;height:auto}
 <fieldset><legend>Tiempo por jugador, más 3 períodos de 30 s</legend><div class="op" id="tiempos"></div></fieldset>
 <fieldset><legend>Tablero</legend><div class="op" id="tableros"></div><p class="mut" id="ritmo" style="margin-top:8px;font-size:15px"></p></fieldset>
 <fieldset id="fgr"><legend>Cartas en el mazo</legend><div class="op" id="grupos"></div></fieldset>
+<fieldset id="fpl"><legend>Punto en primera línea</legend><div class="op" id="linea"></div></fieldset>
 <button class="ir" id="ir">Repartir y empezar</button><p id="mal" role="alert"></p>
 </form></div>
 <div id="arte" aria-hidden="true"></div>
@@ -97,14 +98,14 @@ const AV={z:{9:[3,1],13:[5,2],19:[8,3]},o:{9:[4,1],13:[6,2],19:[9,3]}},TZ={9:[3,
 const G=[[2,'2 piedras'],[3,'3 piedras'],[4,'4 piedras'],[5,'5 piedras']],TI=[5,10,15,20,1];
 // Cada cuántas jugadas propias sale una carta, y cuánto puede variar
 const RIT={9:[3.5,1],13:[8,2],19:[16,4]};
-let cfg={j:'c',min:10,tab:9,gr:[2,3,4,5]},S=null,ant=0,audio=null;
+let cfg={j:'c',min:10,tab:9,gr:[2,3,4,5],pl:false},S=null,ant=0,audio=null;
 try{const x=JSON.parse(localStorage.getItem('tj-cfg'));if(x&&TI.includes(x.min)&&Array.isArray(x.gr))cfg={...cfg,...x,j:JU[x.j]?x.j:'c',gr:x.gr.filter(g=>g>1&&g<6)}}catch{}
 
 const ARTE={c:`<div class="mano">${[4,15,9,16,26].map((i,k)=>`<div>${dib(F[i],k%2)}</div>`).join('')}</div>`,z:`<div class="mapa">${mapa(9,{z:{x:4,y:1,w:4,h:4}})}</div>`,o:`<div class="mapa">${mapa(9,{p:[2,3]})}</div>`};
 $('gal').innerHTML=G.map(([g,t])=>`<h3>${t}</h3><p class="mut">${g===5?'Propuestas de Tengen Juegos.':''}</p><div class="gal">${T.filter(c=>c.g===g).map(c=>`<div class="carta">${dib(c)}<b>${c.n}</b><small>${c.d}</small></div>`).join('')}</div>`).join('');
 function pintaCfg(){$('tiempos').innerHTML=TI.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===cfg.min}">${m===1?'1 min, para probar':m+' min'}</button>`).join('');$('tableros').innerHTML=[9,13,19].map(n=>`<button type="button" data-t="${n}" aria-pressed="${n===cfg.tab}">${n}x${n}</button>`).join('');const J=JU[cfg.j],[ri,rv]=(AV[cfg.j]||RIT)[cfg.tab];$('ritmo').textContent=cfg.j==='c'?`Una carta cada ${ri===3.5?'3 o 4':ri} jugadas tuyas, ${rv} más o menos.`:`${cfg.j==='z'?'Entre una zona y otra':'Entre un aviso y otro'} pasan de ${ri-rv} a ${ri+rv} jugadas de cada uno.`;
-$('juegos').innerHTML=Object.entries(JU).map(([k,x])=>`<button type="button" data-j="${k}" aria-pressed="${k===cfg.j}">${x.n}</button>`).join('');$('de').textContent=J.d;$('ir').textContent=J.b;$('arte').innerHTML=ARTE[cfg.j];$('fgr').hidden=$('cartas').hidden=cfg.j!=='c';$('reg').innerHTML=[['Pon el celular entre ambos','Negro toca su mitad al terminar su jugada y empieza a correr el tiempo de Blanco.'],...J.r].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');$('grupos').innerHTML=G.map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${cfg.gr.includes(g)}">${t}</button>`).join('')}
-$('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-g],[data-t],[data-j]');if(!b)return;if(b.dataset.m)cfg.min=+b.dataset.m;else if(b.dataset.t)cfg.tab=+b.dataset.t;else if(b.dataset.j)cfg.j=b.dataset.j;else{const g=+b.dataset.g;cfg.gr=cfg.gr.includes(g)?cfg.gr.filter(x=>x!==g):[...cfg.gr,g]}$('mal').textContent='';const k=b.dataset.j?`[data-j="${b.dataset.j}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:b.dataset.t?`[data-t="${b.dataset.t}"]`:`[data-g="${b.dataset.g}"]`;pintaCfg();document.querySelector(k).focus();try{localStorage.setItem('tj-cfg',JSON.stringify(cfg))}catch{}};
+$('juegos').innerHTML=Object.entries(JU).map(([k,x])=>`<button type="button" data-j="${k}" aria-pressed="${k===cfg.j}">${x.n}</button>`).join('');$('de').textContent=J.d;$('ir').textContent=J.b;$('arte').innerHTML=ARTE[cfg.j];$('fpl').hidden=cfg.j!=='o';$('linea').innerHTML=[['Nunca',0],['Una vez por partida',1]].map(([t,v])=>`<button type="button" data-p="${v}" aria-pressed="${!!v===!!cfg.pl}">${t}</button>`).join('');$('fgr').hidden=$('cartas').hidden=cfg.j!=='c';$('reg').innerHTML=[['Pon el celular entre ambos','Negro toca su mitad al terminar su jugada y empieza a correr el tiempo de Blanco.'],...J.r].map(x=>`<div><h3>${x[0]}</h3><p>${cfg.pl?x[1].replace('Nunca salen en la primera línea.','Una vez por partida, en un momento sorpresa, a los dos les puede tocar en la primera línea.'):x[1]}</p></div>`).join('');$('grupos').innerHTML=G.map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="${cfg.gr.includes(g)}">${t}</button>`).join('')}
+$('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-g],[data-t],[data-j],[data-p]');if(!b)return;if(b.dataset.m)cfg.min=+b.dataset.m;else if(b.dataset.t)cfg.tab=+b.dataset.t;else if(b.dataset.j)cfg.j=b.dataset.j;else if(b.dataset.p)cfg.pl=b.dataset.p==='1';else{const g=+b.dataset.g;cfg.gr=cfg.gr.includes(g)?cfg.gr.filter(x=>x!==g):[...cfg.gr,g]}$('mal').textContent='';const k=b.dataset.p?`[data-p="${b.dataset.p}"]`:b.dataset.j?`[data-j="${b.dataset.j}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:b.dataset.t?`[data-t="${b.dataset.t}"]`:`[data-g="${b.dataset.g}"]`;pintaCfg();document.querySelector(k).focus();try{localStorage.setItem('tj-cfg',JSON.stringify(cfg))}catch{}};
 
 // ---------- Reparto ----------
 const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32*n,mezcla=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.floor(azar(i--));[L[i],L[j]]=[L[j],L[i]]}return L};
@@ -116,12 +117,13 @@ function reparte(){
   // Cada carta cae al azar dentro de su quinta parte, entre el 5% y el 80% del tiempo propio
   return{ms:total,per:3,p:PER,n:j?0:1,ult:-9,car:Array.from({length:5},(_,i)=>({id:saca(),en:total*(.05+.15*(i+.15+azar(.7))),tu:Math.max(2,Math.floor(c*(i+1))+Math.floor(azar(2*v+1))-v),e:0}))}})}
 $('cfg').onsubmit=e=>{e.preventDefault();if(cfg.j==='c'&&!cfg.gr.length){$('mal').textContent='Elige al menos un grupo de cartas.';return}
- S={j:cfg.j,N:cfg.tab,ply:0,prox:0,debe:-1,us:[],total:cfg.min*60000,J:cfg.j==='c'?reparte():[0,1].map(()=>({ms:cfg.min*60000,per:3,p:PER,car:[]})),t:0,reloj:0,pausa:false,fin:''};if(S.j!=='c')proximo();ant=performance.now();try{audio??=new AudioContext();audio.resume()}catch{}abre()};
+ S={j:cfg.j,N:cfg.tab,ply:0,prox:0,debe:-1,us:[],np:0,pl:cfg.pl?ent(1,{9:3,13:4,19:5}[cfg.tab]):0,total:cfg.min*60000,J:cfg.j==='c'?reparte():[0,1].map(()=>({ms:cfg.min*60000,per:3,p:PER,car:[]})),t:0,reloj:0,pausa:false,fin:''};if(S.j!=='c')proximo();ant=performance.now();try{audio??=new AudioContext();audio.resume()}catch{}abre()};
 const ent=(a,b)=>a+Math.floor(azar(b-a+1));
 function proximo(){const[c,v]=AV[S.j][S.N];S.prox=S.ply+ent(2*(c-v),2*(c+v))}
 function creaZona(){const[a,b]=TZ[S.N];let z;do{const w=ent(a,b),h=ent(a,b);z={w,h,x:ent(0,S.N-w),y:ent(0,S.N-h),q:6}}while(z.w*z.h>S.N*S.N*.28||z.w*z.h<S.N*S.N*.12||(S.uz&&Math.abs(S.uz.x-z.x)+Math.abs(S.uz.y-z.y)<S.N/4));S.z=S.uz=z}
+// S.pl: qué aviso de la partida va en la primera línea (0, ninguno). Ahí nunca se usa la esquina.
 // Dos puntos a la misma altura del borde, elegidos entre las 8 simetrías, sin repetir los ya pedidos
-function creaPuntos(){const N=S.N,m=N-1,k=p=>p.join();for(let i=0;i<400;i++){const a=[ent(1,m-1),ent(1,m-1)],L=[[a[0],a[1]],[m-a[0],a[1]],[a[0],m-a[1]],[m-a[0],m-a[1]]].flatMap(p=>[p,[p[1],p[0]]]).filter(p=>k(p)!==k(a)&&!S.us.includes(k(p)));if(!L.length||S.us.includes(k(a)))continue;const b=L[ent(0,L.length-1)];S.us.push(k(a),k(b));S.par=[a,b];return}S.par=null}
+function creaPuntos(){const pl=++S.np===S.pl,N=S.N,m=N-1,k=p=>p.join();for(let i=0;i<400;i++){const a=[ent(1,m-1),pl?0:ent(1,m-1)],L=[[a[0],a[1]],[m-a[0],a[1]],[a[0],m-a[1]],[m-a[0],m-a[1]]].flatMap(p=>[p,[p[1],p[0]]]).filter(p=>k(p)!==k(a)&&!S.us.includes(k(p)));if(!L.length||S.us.includes(k(a)))continue;const b=L[ent(0,L.length-1)];S.us.push(k(a),k(b));S.par=[a,b];return}S.par=null}
 function avisa(){suena(660);setTimeout(()=>suena(990,.35),160);try{navigator.vibrate?.([120,60,200])}catch{}}
 function evento(){if(S.fin)return;if(S.j==='c')return carta(S.J[S.t]);
  if(S.j==='z'){if(!S.z&&S.ply>=S.prox){creaZona();avisa()}return}
