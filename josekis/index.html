@@ -27,6 +27,7 @@ a{color:var(--ac);font-weight:600}.vu{display:inline-block;padding:8px 0}
 .op{fill:#fbe9c8;stroke:#6b4a14;stroke-width:.7}.op.b{fill:#0b7a5b;stroke:#0b7a5b}.op.d{fill:#ffcf5c;stroke:#6b4a14}.op.m{fill:#b3301f;stroke:#b3301f}.ol{font-size:4.8px;font-weight:700;fill:#3d2906}.op.b+.ol,.op.m+.ol{fill:#fff}
 .fo{fill:#eec88a}.le{font-size:4.6px;font-weight:650;fill:#3d2906}.mk{fill:none;stroke:#3d2906;stroke-width:.7}.mk.nn{stroke:#fff;fill:none}.mk.nb{stroke:#15191c;fill:none}
 .ba{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.ba button{min-height:52px;padding:6px 4px;border-radius:14px;background:var(--soft);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.ba svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#sig{background:var(--ink);color:var(--bg)}#gua[aria-pressed=true] svg{fill:currentColor}
+#ten{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:8px;padding:8px 12px;border-radius:14px;background:var(--soft)}#ten b{font-size:18px;font-weight:650;line-height:1.2}#ten small{font-size:14px;color:var(--mut)}#ten.hay{box-shadow:inset 0 0 0 3px var(--ac)}#ten.hay b{color:var(--ac)}#ten.hay small{color:var(--ink)}
 .vi{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}.vi button,.tx{min-height:44px;padding:4px 0;font-size:15px;font-weight:600;color:var(--ac)}.vi button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 #msg:not(:empty){margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--soft);font-weight:550}
 #pa{margin-top:14px}.cm{margin-top:8px;font-size:17px;max-width:62ch}.en{color:var(--mut)}.ju{font-size:15px}
@@ -43,8 +44,9 @@ em{font-style:normal;font-size:14px;font-weight:650;white-space:nowrap;color:var
 <main><a class="vu" href="../">Club Tengen</a><h1>Josekis</h1><div id="ch" role="group" aria-label="Diccionarios"></div>
 <div class="do"><div class="iz"><svg id="tb" viewBox="0 0 137 137" role="img" aria-label="Tablero"></svg>
 <div class="ba"><button id="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg><span>Inicio</span></button><button id="atr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Atrás</span></button><button id="sig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Siguiente</span></button><button id="gua" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Guardar</span></button></div>
+<button id="ten"><b>Tenuki</b><small></small></button>
 <div class="vi"><button id="gir">Cambiar esquina</button><button id="ref">Reflejar</button><button id="inv" aria-pressed="false">Cambiar colores</button></div><div id="msg" role="status"></div></div>
 <div id="pa"></div></div></main>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
