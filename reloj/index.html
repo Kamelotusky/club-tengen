@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reloj Tengen</title>
-<meta name="description" content="Reloj para partidas de Go: byo-yomi, Fischer o tiempo fijo. Funciona sin conexión.">
+<meta name="description" content="Reloj para partidas de Go: byo-yomi, Fischer o tiempo fijo, con hándicap de tiempo si se quiere. Funciona sin conexión.">
 <meta name="theme-color" content="#0b7a5b">
 <link rel="icon" type="image/png" href="reloj-192.png">
 <link rel="apple-touch-icon" href="reloj-180.png">
@@ -23,6 +23,8 @@ a{color:var(--ac);font-weight:600;display:inline-block;padding:8px 0}
 form{display:grid;gap:22px;margin-top:26px}fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
 .op{display:flex;flex-wrap:wrap;gap:8px}.op button{min-height:48px;padding:8px 16px;border-radius:16px;background:var(--soft);font-weight:600}.op button[aria-pressed=true]{background:var(--ac);color:var(--aci)}
 .op label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:16px;background:var(--soft)}.op input{width:58px;min-height:40px;text-align:center;font-weight:650;border-radius:10px;background:var(--bg)}
+.sw{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-radius:20px;background:var(--soft);cursor:pointer}.sw b,.sw small{display:block}.sw b{font-weight:600}.sw small{color:var(--mut);font-size:15px}.sw input{appearance:none;flex:none;position:relative;width:54px;height:32px;margin:0 0 0 auto;border-radius:16px;background:var(--mut);cursor:pointer}.sw input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:left .15s}.sw input:checked{background:var(--ac)}.sw input:checked::after{left:26px}
+#hc{display:grid;gap:14px}.jd{padding:16px!important;border-radius:20px;background:var(--soft)}.jd h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px;font-weight:650}.jd h2 i{width:22px;height:22px;border-radius:50%;background:#15191c;box-shadow:0 0 0 1.5px var(--mut)}.jd.bl h2 i{background:#fff}.jd .op>button:not([aria-pressed=true]),.jd label{background:var(--bg)}.jd .op button{padding:8px 0;flex:1 0 46px}.jd label input{width:48px;background:var(--soft)}.jd .op+.op{margin-top:8px}
 .ir{min-height:60px;border-radius:20px;background:var(--ink);color:var(--bg);font-size:18px;font-weight:650}
 #jg{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
 .lado{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;overflow:hidden}
@@ -37,21 +39,28 @@ form{display:grid;gap:22px;margin-top:26px}fieldset{border:0;margin:0;padding:0}
 <body>
 <main id="ini"><a href="../">Club Tengen</a><h1>Reloj</h1><p class="mut" style="margin-top:10px;font-size:18px">Para cualquier partida de Go.</p>
 <form id="cfg">
-<fieldset><legend>Tiempo por jugador</legend><div class="op"><span id="tm" class="op"></span><label>Otro <input id="ot" inputmode="numeric" maxlength="3" aria-label="Otro tiempo, en minutos"> min</label></div></fieldset>
+<label class="sw"><span><b>Partida con hándicap de tiempo</b><small>Cada jugador tiene su propio tiempo</small></span><input type="checkbox" role="switch" id="hd"></label>
+<fieldset id="ft"><legend>Tiempo por jugador</legend><div class="op"><span id="tm" class="op"></span><label>Otro <input id="ot" inputmode="numeric" maxlength="3" aria-label="Otro tiempo, en minutos"> min</label></div></fieldset>
 <fieldset><legend>Al acabarse</legend><div class="op" id="md"></div></fieldset>
 <fieldset id="fb"><legend>Períodos</legend><div class="op"><label><input id="pn" inputmode="numeric" maxlength="2" aria-label="Cantidad de períodos"> de</label><label><input id="ps" inputmode="numeric" maxlength="3" aria-label="Segundos por período"> s</label></div></fieldset>
 <fieldset id="ff"><legend>Se suma en cada jugada</legend><div class="op"><label><input id="fi" inputmode="numeric" maxlength="3" aria-label="Segundos que se suman"> s</label></div></fieldset>
+<div id="hc" hidden></div>
 <button class="ir">Poner el reloj</button></form></main>
 <div id="jg" hidden><button class="lado" id="l1"></button><div class="cen"><button id="pau">Pausar</button><span id="nj"></span><button id="sal">Salir</button></div><button class="lado" id="l0"></button></div>
 <script>
 {const $=i=>document.getElementById(i),NOM=['Negro','Blanco'],TM=[5,10,20,30,45,60],MD={b:'Byo-yomi',f:'Fischer',n:'Pierde'};
-let c={m:20,md:'b',pn:3,ps:30,fi:10},S=null,ant=0,audio=null;try{c={...c,...JSON.parse(localStorage.getItem('tr-cfg'))}}catch{}
+let c={m:20,md:'b',pn:3,ps:30,fi:10,hd:false,J:null},S=null,ant=0,audio=null;try{c={...c,...JSON.parse(localStorage.getItem('tr-cfg'))}}catch{}
 const num=(v,a,b,d)=>{v=parseInt(v);return v>=a&&v<=b?v:d};
-function pinta0(){$('tm').innerHTML=TM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===c.m}">${m}</button>`).join('');$('md').innerHTML=Object.entries(MD).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===c.md}">${t}</button>`).join('');$('ot').value=TM.includes(c.m)?'':c.m;for(const k of['pn','ps','fi'])$(k).value=c[k];$('fb').hidden=c.md!=='b';$('ff').hidden=c.md!=='f'}
-$('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-k]');if(!b)return;lee();if(b.dataset.m)c.m=+b.dataset.m;else c.md=b.dataset.k;const s=b.dataset.m?`[data-m="${b.dataset.m}"]`:`[data-k="${b.dataset.k}"]`;pinta0();document.querySelector(s).focus()};
+function pinta0(){$('tm').innerHTML=TM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===c.m}">${m}</button>`).join('');$('md').innerHTML=Object.entries(MD).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===c.md}">${t}</button>`).join('');$('ot').value=TM.includes(c.m)?'':c.m;for(const k of['pn','ps','fi'])$(k).value=c[k];$('hd').checked=c.hd;$('ft').hidden=c.hd;$('fb').hidden=c.hd||c.md!=='b';$('ff').hidden=c.hd||c.md!=='f';$('hc').hidden=!c.hd;if(c.hd)pintaH()}
+// Hándicap de tiempo: los mismos ajustes, uno por jugador. La forma de terminar es común.
+const igual=()=>({m:c.m,pn:c.pn,ps:c.ps,fi:c.fi}),campo=(i,k,t,n)=>`<input data-i="${i}" data-c="${k}" value="${k==='m'&&TM.includes(c.J[i].m)?'':c.J[i][k]}" inputmode="numeric" maxlength="${n}" aria-label="${NOM[i]}: ${t}">`;
+function pintaH(){c.J??=[igual(),igual()];$('hc').innerHTML=c.J.map((j,i)=>`<fieldset class="jd ${i?'bl':''}" aria-label="${NOM[i]}"><h2><i></i>${NOM[i]}</h2><div class="op">${TM.map(m=>`<button type="button" data-i="${i}" data-m="${m}" aria-label="${NOM[i]}: ${m} minutos" aria-pressed="${m===j.m}">${m}</button>`).join('')}</div><div class="op"><label>Otro ${campo(i,'m','otro tiempo, en minutos',3)} min</label>${c.md==='b'?`<label>Períodos ${campo(i,'pn','cantidad de períodos',2)} de ${campo(i,'ps','segundos por período',3)} s</label>`:c.md==='f'?`<label>Suma ${campo(i,'fi','segundos que se suman en cada jugada',3)} s</label>`:''}</div></fieldset>`).join('')}
+$('hd').onchange=()=>{lee();c.hd=$('hd').checked;pinta0()};
+$('hc').oninput=e=>{const{i,c:k}=e.target.dataset;if(k!=='m')return;const j=c.J[i];j.m=num(e.target.value,1,360,j.m);for(const b of $('hc').querySelectorAll(`[data-m][data-i="${i}"]`))b.setAttribute('aria-pressed',+b.dataset.m===j.m)};
+$('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-k]');if(!b)return;lee();const i=b.dataset.i;if(i)c.J[i].m=+b.dataset.m;else if(b.dataset.m)c.m=+b.dataset.m;else c.md=b.dataset.k;const s=i?`#hc [data-i="${i}"][data-m="${b.dataset.m}"]`:b.dataset.m?`#tm [data-m="${b.dataset.m}"]`:`[data-k="${b.dataset.k}"]`;pinta0();document.querySelector(s).focus()};
 $('ot').oninput=()=>{c.m=num($('ot').value,1,360,c.m);for(const b of $('tm').children)b.setAttribute('aria-pressed',+b.dataset.m===c.m)};
-function lee(){c.pn=num($('pn').value,1,30,3);c.ps=num($('ps').value,3,600,30);c.fi=num($('fi').value,1,300,10)}
-$('cfg').onsubmit=e=>{e.preventDefault();lee();try{localStorage.setItem('tr-cfg',JSON.stringify(c))}catch{}S={...c,J:[0,1].map(()=>({ms:c.m*6e4,per:c.pn,p:c.ps*1e3})),t:0,n:0,corre:false,fin:false};try{audio??=new AudioContext();audio.resume()}catch{}$('jg').hidden=false;document.body.style.overflow='hidden';pinta();$('l0').focus();despierta()};
+function lee(){c.pn=num($('pn').value,1,30,3);c.ps=num($('ps').value,3,600,30);c.fi=num($('fi').value,1,300,10);if(c.hd)for(const e of $('hc').querySelectorAll('[data-c]')){const j=c.J[e.dataset.i],k=e.dataset.c;if(k!=='m')j[k]=num(e.value,...{pn:[1,30,3],ps:[3,600,30],fi:[1,300,10]}[k])}}
+$('cfg').onsubmit=e=>{e.preventDefault();lee();try{localStorage.setItem('tr-cfg',JSON.stringify(c))}catch{}S={...c,J:[0,1].map(i=>{const j=c.hd?c.J[i]:c;return{ms:j.m*6e4,per:j.pn,p:j.ps*1e3,ps:j.ps*1e3,fi:j.fi*1e3}}),t:0,n:0,corre:false,fin:false};try{audio??=new AudioContext();audio.resume()}catch{}$('jg').hidden=false;document.body.style.overflow='hidden';pinta();$('l0').focus();despierta()};
 const despierta=()=>{try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}};document.addEventListener('visibilitychange',()=>{if(S&&!document.hidden)despierta()});
 function suena(f,d){try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch{}}
 const txt=ms=>{const s=Math.ceil(ms/1e3),h=Math.floor(s/3600),z=x=>String(x).padStart(2,'0');return h?`${h}:${z(Math.floor(s/60)%60)}:${z(s%60)}`:`${Math.floor(s/60)}:${z(s%60)}`};
@@ -59,10 +68,10 @@ function pinta(){for(const i of[0,1]){const j=S.J[i],by=S.md==='b'&&j.ms<=0,r=by
  const q=S.fin&&on?'Se acabó el tiempo':!S.n&&!S.corre?(i?'Blanco':'Negro: toca al hacer la primera jugada'):!S.corre&&!S.fin&&on?'En pausa':by?`${NOM[i]}, ${j.per===1?'último período':`quedan ${j.per} períodos`}`:NOM[i],h=`<span class="h">${txt(Math.max(0,r))}</span><span class="q">${q}</span>`;if(l._h!==h){l.innerHTML=l._h=h}}
  $('nj').textContent=S.n?`Jugada ${S.n}`:'';$('pau').hidden=S.fin||!S.n;$('pau').textContent=S.corre?'Pausar':'Seguir'}
 function paso(){if(!S)return;const n=performance.now(),d=n-ant;ant=n;if(!S.corre||S.fin)return;const j=S.J[S.t],antes=Math.ceil((j.ms>0?j.ms:j.p)/1e3);
- if(j.ms>0){j.ms-=d;if(j.ms<=0){if(S.md==='b'){j.p=S.ps*1e3+j.ms;j.ms=0;suena(440,.4)}else{j.ms=0;S.fin=true}}}else{j.p-=d;while(j.p<=0&&j.per){j.per--;j.p+=S.ps*1e3;if(j.per)suena(440,.4)}if(!j.per){j.p=0;S.fin=true}}
+ if(j.ms>0){j.ms-=d;if(j.ms<=0){if(S.md==='b'){j.p=j.ps+j.ms;j.ms=0;suena(440,.4)}else{j.ms=0;S.fin=true}}}else{j.p-=d;while(j.p<=0&&j.per){j.per--;j.p+=j.ps;if(j.per)suena(440,.4)}if(!j.per){j.p=0;S.fin=true}}
  const a=Math.ceil((j.ms>0?j.ms:j.p)/1e3);if(S.fin)suena(220,.8);else if(a!==antes&&a<=10&&(j.ms<=0||S.md!=='b'))suena(880,.06);pinta()}
 setInterval(paso,100);
-function toca(i){if(!S||S.fin||S.t!==i||(S.n&&!S.corre))return;ant=S.corre?ant:performance.now();paso();if(S.fin)return;const j=S.J[i];if(S.n&&S.md==='f')j.ms+=S.fi*1e3;j.p=S.ps*1e3;S.n++;S.t=1-i;S.corre=true;suena(520,.05);pinta();$('l'+S.t).focus({preventScroll:true})}
+function toca(i){if(!S||S.fin||S.t!==i||(S.n&&!S.corre))return;ant=S.corre?ant:performance.now();paso();if(S.fin)return;const j=S.J[i];if(S.n&&S.md==='f')j.ms+=j.fi;j.p=j.ps;S.n++;S.t=1-i;S.corre=true;suena(520,.05);pinta();$('l'+S.t).focus({preventScroll:true})}
 $('l0').onclick=()=>toca(0);$('l1').onclick=()=>toca(1);$('pau').onclick=()=>{S.corre=!S.corre;ant=performance.now();pinta()};
 let z=0;$('sal').onclick=()=>{if(S.n&&!S.fin&&!z){z=setTimeout(()=>{z=0;$('sal').textContent='Salir'},3e3);$('sal').textContent='¿Terminar?';return}clearTimeout(z);z=0;$('sal').textContent='Salir';S=null;$('jg').hidden=true;document.body.style.overflow=''};
 pinta0();navigator.serviceWorker?.register('sw.js').catch(()=>{})}
