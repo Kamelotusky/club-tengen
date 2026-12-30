@@ -48,7 +48,7 @@ form{display:grid;gap:22px;margin-top:26px}fieldset{border:0;margin:0;padding:0}
 <button class="ir">Poner el reloj</button></form></main>
 <div id="jg" hidden><button class="lado" id="l1"></button><div class="cen"><button id="pau">Pausar</button><span id="nj"></span><button id="sal">Salir</button></div><button class="lado" id="l0"></button></div>
 <script>
-{const $=i=>document.getElementById(i),NOM=['Negro','Blanco'],TM=[5,10,20,30,45,60],MD={b:'Byo-yomi',f:'Fischer',n:'Pierde'};
+{const $=i=>document.getElementById(i),NOM=['Negro','Blanco'],TM=[5,10,20,30,45,60],MD={b:'Byo-yomi',f:'Fischer',n:'Absoluto'};
 let c={m:20,md:'b',pn:3,ps:30,fi:10,hd:false,J:null},S=null,ant=0,audio=null;try{c={...c,...JSON.parse(localStorage.getItem('tr-cfg'))}}catch{}
 const num=(v,a,b,d)=>{v=parseInt(v);return v>=a&&v<=b?v:d};
 function pinta0(){$('tm').innerHTML=TM.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===c.m}">${m}</button>`).join('');$('md').innerHTML=Object.entries(MD).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===c.md}">${t}</button>`).join('');$('ot').value=TM.includes(c.m)?'':c.m;for(const k of['pn','ps','fi'])$(k).value=c[k];$('hd').checked=c.hd;$('ft').hidden=c.hd;$('fb').hidden=c.hd||c.md!=='b';$('ff').hidden=c.hd||c.md!=='f';$('hc').hidden=!c.hd;if(c.hd)pintaH()}
