@@ -89,7 +89,7 @@ function mapa(N,{z,p,dos},gira,col){const M=dos?N*(N>9?.13:.19):N>9?N*.105:1.6,A
  if(p)o+=`<circle cx="${X(p[0])}" cy="${X(p[1])}" r="${N>13?1.3:.95}" fill="none" stroke="#c22a1a" stroke-width="${N>13?.4:.26}"/><circle cx="${X(p[0])}" cy="${X(p[1])}" r=".47" fill="${col?'#fff':'#15191c'}" stroke="#15191c" stroke-width=".06"/>`;
  return`<svg class="f" viewBox="0 0 ${A} ${A}" aria-hidden="true"><rect width="${A}" height="${A}" fill="var(--tb)"/><path d="${l}" stroke="var(--tl)" stroke-width="${N/260}"/>${o}</svg>`}
 const nom=(N,p)=>LET[p[0]]+(N-p[1]);
-const JU={c:{n:'Go con cartas',d:'Cada jugador recibe 5 formas al azar y el reloj dice cuándo jugarlas.',b:'Repartir y empezar',r:[['Espera tu carta','Sale cada cierta cantidad de jugadas tuyas, con variación al azar. Si juegas lento, sale antes por tiempo: las 5 aparecen antes de gastar el 80%.'],['Juega la forma completa','Todas sus piedras van juntas, en puntos vacíos. Puedes girarla o reflejarla. Las capturas se revisan al final.'],['Si no cabe, se pierde','Toca «No cabe» y haz una jugada normal.'],['Reparto parejo','Ambos reciben cartas con la misma cantidad de piedras, pero con formas distintas.']]},
+const JU={c:{n:'Go con cartas',d:'Cada jugador recibe 5 formas al azar y el reloj dice cuándo jugarlas.',b:'Repartir y empezar',r:[['Espera tu carta','Sale cada cierta cantidad de jugadas tuyas, con variación al azar. Si juegas lento, sale antes por tiempo: las 5 aparecen antes de gastar el 80%.'],['Juega la forma completa','Todas sus piedras van juntas, en puntos vacíos. Puedes girarla o reflejarla. Las capturas se revisan al final.'],['Si no cabe, se pierde','Toca «No cabe» y haz una jugada normal.'],['Cada uno con su suerte','Las cartas se sortean por separado: a uno le puede salir una de 3 piedras y al otro una de 5.']]},
 z:{n:'Zona prohibida',d:'El reloj cierra una parte del tablero. Durante 3 turnos de cada uno, nadie puede jugar ahí.',b:'Empezar',r:[['Aparece la zona','Sale en un momento sorpresa y cambia siempre de lugar y de tamaño. El dibujo queda al centro del celular, con coordenadas para ambos lados.'],['Nadie juega adentro','Ni para capturar, ni para salvarse de un atari. Las piedras que ya estaban siguen en juego.'],['Sí se puede capturar desde afuera','Si la última libertad está fuera de la zona, la captura vale.'],['Se abre sola','Cada uno juega 3 turnos y el reloj avisa que se abrió. Después viene otra, y así hasta el final.']]},
 o:{n:'Punto obligado',d:'En momentos sorpresa, el reloj le dice a cada uno un punto donde tiene que jugar sí o sí.',b:'Empezar',r:[['Juega donde dice el reloj','Tu turno muestra el punto marcado y su coordenada. Esa es tu jugada, te guste o no.'],['Si está ocupado','Toca «Ocupado» y juega donde quieras. Lo mismo si la jugada es ilegal.'],['Les toca a los dos, nunca seguido','Primero a uno y, varios turnos después, al otro. Quién parte es al azar.'],['Puntos equivalentes','Los dos puntos están a la misma altura del borde, pero en otra parte del tablero. Nunca salen en la primera línea.']]}};
 // Jugadas de cada uno entre un aviso y el siguiente, y su variación. t: tamaño mínimo y máximo de la zona
@@ -108,13 +108,13 @@ $('cfg').onclick=e=>{const b=e.target.closest('[data-m],[data-g],[data-t],[data-
 
 // ---------- Reparto ----------
 const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32*n,mezcla=L=>{L=[...L];for(let i=L.length;i>1;){const j=Math.floor(azar(i--));[L[i],L[j]]=[L[j],L[i]]}return L};
+// Cada jugador tiene su propio sorteo: ni los tamaños ni las formas dependen de los del otro.
 function reparte(){
- const mazo=[{},{}],gr=[];for(const g of cfg.gr){const L=T.filter(c=>c.g===g).map(c=>c.id);mazo[0][g]=mezcla(L);mazo[1][g]=mezcla(L)}
- for(let i=0;i<5;i++)gr.push(cfg.gr[Math.floor(azar(cfg.gr.length))]);
- const total=cfg.min*60000;
- // Cada carta cae al azar dentro de su quinta parte, entre el 5% y el 80% del tiempo propio
- return[0,1].map(j=>({ms:total,per:3,p:PER,n:j?0:1,ult:-9,car:gr.map((g,i)=>{let k=mazo[j][g].findIndex((id,_,A)=>!(j&&S0[i]===id&&A.length>1));const id=mazo[j][g].splice(Math.max(0,k),1)[0];if(!j)S0[i]=id;const[c,v]=RIT[cfg.tab];return{id,en:total*(.05+.15*(i+.15+azar(.7))),tu:Math.max(2,Math.floor(c*(i+1))+Math.floor(azar(2*v+1))-v),e:0}})}))}
-const S0=[];
+ const total=cfg.min*60000,[c,v]=RIT[cfg.tab];
+ return[0,1].map(j=>{const mazo={};
+  const saca=()=>{const g=cfg.gr[Math.floor(azar(cfg.gr.length))];if(!mazo[g]?.length)mazo[g]=mezcla(T.filter(c=>c.g===g).map(c=>c.id));return mazo[g].pop()};
+  // Cada carta cae al azar dentro de su quinta parte, entre el 5% y el 80% del tiempo propio
+  return{ms:total,per:3,p:PER,n:j?0:1,ult:-9,car:Array.from({length:5},(_,i)=>({id:saca(),en:total*(.05+.15*(i+.15+azar(.7))),tu:Math.max(2,Math.floor(c*(i+1))+Math.floor(azar(2*v+1))-v),e:0}))}})}
 $('cfg').onsubmit=e=>{e.preventDefault();if(cfg.j==='c'&&!cfg.gr.length){$('mal').textContent='Elige al menos un grupo de cartas.';return}
  S={j:cfg.j,N:cfg.tab,ply:0,prox:0,debe:-1,us:[],total:cfg.min*60000,J:cfg.j==='c'?reparte():[0,1].map(()=>({ms:cfg.min*60000,per:3,p:PER,car:[]})),t:0,reloj:0,pausa:false,fin:''};if(S.j!=='c')proximo();ant=performance.now();try{audio??=new AudioContext();audio.resume()}catch{}abre()};
 const ent=(a,b)=>a+Math.floor(azar(b-a+1));
