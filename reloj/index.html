@@ -41,7 +41,7 @@ form{display:grid;gap:22px;margin-top:26px}fieldset{border:0;margin:0;padding:0}
 <form id="cfg">
 <label class="sw"><span><b>Partida con hándicap de tiempo</b><small>Cada jugador tiene su propio tiempo</small></span><input type="checkbox" role="switch" id="hd"></label>
 <fieldset id="ft"><legend>Tiempo por jugador</legend><div class="op"><span id="tm" class="op"></span><label>Otro <input id="ot" inputmode="numeric" maxlength="3" aria-label="Otro tiempo, en minutos"> min</label></div></fieldset>
-<fieldset><legend>Al acabarse</legend><div class="op" id="md"></div></fieldset>
+<fieldset aria-label="Forma de tiempo"><div class="op" id="md"></div></fieldset>
 <fieldset id="fb"><legend>Períodos</legend><div class="op"><label><input id="pn" inputmode="numeric" maxlength="2" aria-label="Cantidad de períodos"> de</label><label><input id="ps" inputmode="numeric" maxlength="3" aria-label="Segundos por período"> s</label></div></fieldset>
 <fieldset id="ff"><legend>Se suma en cada jugada</legend><div class="op"><label><input id="fi" inputmode="numeric" maxlength="3" aria-label="Segundos que se suman"> s</label></div></fieldset>
 <div id="hc" hidden></div>
