@@ -1,4 +1,4 @@
-import{leer,tablero,camino,numero,xy}from'./sgf.js?v=17';import{comentario,agrega}from'./traduce.js?v=17';
+import{leer,tablero,camino,numero,xy}from'./sgf.js?v=18';import{comentario,agrega}from'./traduce.js?v=18';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),LET='ABCDEFGHJKLMNOPQRST',COL=['Blanco','Negro'];
 const APER={pd:'Hoshi (4-4)',qd:'Komoku (3-4)',qc:'San-san (3-3)',oc:'Mokuhazushi (5-3)',od:'Takamoku (5-4)',oe:'5-5',nc:'Oomokuhazushi (6-3)',nd:'Ootakamoku (6-4)',qj:'Reducción en el borde',pc:'Komoku (3-4)',pe:'Takamoku (5-4)',qe:'Mokuhazushi (5-3)'};
 const CRED=`<p class="mut">Kogo’s Joseki Dictionary, de Gary Odom, con aportes de Andre Ay, Alexander Dinerchtein y Stefan Verstraeten. Traducido desde los comentarios de Gary Odom. <a href="https://waterfire.us/joseki.htm" target="_blank" rel="noopener">Página oficial</a></p>`;
@@ -49,7 +49,7 @@ function ramas(x){const lb=new Map();for(const v of x.p.LB||[])lb.set(v.slice(0,
 // Tenuki: el turno se va a otra parte. En Kogo a veces es una jugada vacía, y a veces el mismo color juega dos veces seguidas.
 const otra=(k,x)=>k.m===''||!!(k.m&&x.m&&k.t===x.t);
 function linea(x){const v=[];let y=x;for(let i=0;i<4&&y;i++){if(y.m!==null)v.push(y.m?coord(y.m):'tenuki');y=y.k[0]}return v.join(', ')+(y?'…':'')}
-function resumen(k){const nom=nombre(k);if(nom)return nom;const jx=id==='jp'?{x:k}:k.jp,jt=jx&&!jx.x.p.CL?jpTexto(jx.x,jx.r):'';if(jt)return jt.split(/(?<=[.?!]) /)[0].replace(/\.$/,'');const f=lee(k).frases.find(z=>z[2]);return f?tinta(f[0]).replace(/\.$/,''):k.k.length?(k.m===''?`${color(k.k[0].t)} sigue con `:'')+linea(k.k[0]):id==='ia'?'Sin más análisis':jx?.x.p.JM?'Sigue en Josekipedia':'Fin de la secuencia'}
+function resumen(k){const nom=nombre(k);if(nom)return nom;const jx=id==='jp'?{x:k}:k.jp,jt=jx&&!jx.x.p.CL?jpTexto(jx.x,jx.r):'';if(jt)return jt.split(/(?<=[.?!]) /)[0].replace(/\.$/,'');const f=lee(k).frases.find(z=>z[2]);return f?tinta(f[0]).replace(/\.$/,''):k.k.length?(k.m===''?`${color(k.k[0].t)} sigue con `:'')+linea(k.k[0]):id==='ia'?'Sin más análisis':'Fin de la secuencia'}
 
 /* ---- tablero ---- */
 function pinta(){const d=dicc[id],b=tablero(n),R=ramas(n),ult=n.m,etiq=new Map();for(const v of n.p.LB||[])etiq.set(v.slice(0,2),v.slice(3).replace(/ ?\*/,'★'));
@@ -74,7 +74,7 @@ const deDan=n=>{const{x,r}=n.dan||{};if(!x)return[];const lb={};for(const v of x
 const JTN=['Ideal','Buena','Mala','Trampa','Dudosa'],jpTexto=(x,rf)=>{const c=m=>m==='tt'?'tenuki':coord(rf===true?espejo(m):m);return tinta([x.p.C?.[0],x.p.JL?.[0]].filter(Boolean).join(' ')).replace(/\{>([a-t-]+)\}/g,(z,v)=>v.split('-').map(c).join(', ')).replace(/\{([a-s]{2})\}/g,(z,m)=>c(m))};
 const jpUrl=x=>'https://www.josekipedia.com/#path:'+camino(x).filter(y=>y.m!==null).map(y=>y.m||'tt').join(''),etJ=k=>k.p.JT&&!k.p.KP?JTN[k.p.JT[0]]:'';
 function jpDice(n,d){const j=d.jp?{x:n,r:false}:n.jp;if(!j)return'';const t=jpTexto(j.x,j.r),en=j.x.p.CL,mas=j.x.p.JM;if(!t&&!mas&&!d.jp)return'';
- return`<p class="kg">${d.jp?'':'<b>Josekipedia</b> '}${t?`<span${en?' lang="en" class="en"':''}>${esc(t)}</span> `:''}</p><p class="mut nt">${mas?`Hay más variantes desde aquí: <a href="${jpUrl(j.x)}" target="_blank" rel="noopener">seguir en Josekipedia</a>.`:`Fuente: <a href="${jpUrl(j.x)}" target="_blank" rel="noopener">Josekipedia</a>`}</p>`}
+ return`<p class="kg">${d.jp?'':'<b>Josekipedia</b> '}${t?`<span${en?' lang="en" class="en"':''}>${esc(t)}</span> `:''}</p><p class="mut nt">${mas?`Hay otras variantes desde aquí: <a href="${jpUrl(j.x)}" target="_blank" rel="noopener">ver en Josekipedia</a>.`:`Fuente: <a href="${jpUrl(j.x)}" target="_blank" rel="noopener">Josekipedia</a>`}</p>`}
 const ruta=x=>camino(x).slice(1).map(y=>y.m===null?'zz':y.m||'--').join('');
 function busca1(p,r){let x=r;for(let i=0;i<p.length;i+=2){const m=p.slice(i,i+2),k=x.k.find(y=>(y.m===null?'zz':y.m||'--')===m);if(!k)return x;x=k}return x}
 const pts=v=>(+v).toFixed(1).replace('.',','),pierde=v=>+v<.05?'Recomendada':`Pierde ${pts(v)}`;
@@ -99,7 +99,7 @@ function panel(R,d){let h='';if(!n.a){
   if(ot&&id!=='esenciales')h+=`<button class="tx" id="ori">${orig?'Ver en español':'Ver en inglés'}</button>`;
   if(d.ia)h+=iaDice(n,q);
   const Q=R.filter(r=>r.k.m&&otra(r.k,n));let S=R.filter(r=>!Q.includes(r));if(S.some(r=>r.k.m!==''))S=S.filter(r=>r.k.m!=='');
-  h+=R.length?(S.length?`<h3>${S.length===1?'Sigue':'Continuaciones'}</h3>`+S.map(item).join(''):'')+(Q.length?`<h3 id="dob">Si ${color(1-Q[0].k.t)} juega en otra parte</h3>`+Q.map(item).join(''):''):`<p class="fin">${n.p.KF?'Joseki completo.':id==='jp'&&n.p.JM?'Hasta aquí llega la selección.':id==='ia'?'Hasta aquí llega el análisis.':'Fin de la secuencia.'}</p>`}
+  h+=R.length?(S.length?`<h3>${S.length===1?'Sigue':'Continuaciones'}</h3>`+S.map(item).join(''):'')+(Q.length?`<h3 id="dob">Si ${color(1-Q[0].k.t)} juega en otra parte</h3>`+Q.map(item).join(''):''):`<p class="fin">${n.p.KF?'Joseki completo.':id==='jp'?n.p.JF?.[0]==='1'?'Posición asentada: ya se puede jugar en otra parte.':'Hasta aquí llega Josekipedia.':id==='ia'?'Hasta aquí llega el análisis.':'Fin de la secuencia.'}</p>`}
  $('pa').innerHTML=h;if(!n.a&&busca)halla()}
 let ind=null;const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function halla(){const q=llano(busca.trim());$('lis').hidden=q.length>1;if(q.length<2){$('res').innerHTML='';return}
