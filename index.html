@@ -97,5 +97,6 @@ $('compartir').onclick=()=>{c.textContent='Copiar enlace';h.showModal()};$('cerr
 $('enviar').onclick=()=>navigator.share({title:'Club Tengen de Go',text:'Todo lo del Club Tengen de Go en una app',url:U}).catch(()=>{});
 c.onclick=async()=>{try{await navigator.clipboard.writeText(U);c.textContent='Enlace copiado'}catch{prompt('Copia este enlace:',U)}}}
 </script>
+<script>/* Contador de visitas anónimo: sin cookies ni datos personales. */try{if(/[?&]nocontar\b/.test(location.search)){localStorage.nocontar=1;alert('Listo: desde este navegador ya no se cuentan tus visitas.')}if(location.hostname==='kamelotusky.github.io'&&!localStorage.nocontar&&!sessionStorage.v_portal){sessionStorage.v_portal=1;navigator.sendBeacon('https://visitas.kamelotusky.workers.dev/v','portal'+(matchMedia('(display-mode:standalone)').matches||navigator.standalone?' app':''))}}catch{}</script>
 </body>
 </html>

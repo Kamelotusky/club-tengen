@@ -78,5 +78,6 @@ $('l0').onclick=()=>toca(0);$('l1').onclick=()=>toca(1);$('pau').onclick=()=>{S.
 let z=0;$('sal').onclick=()=>{if(S.n&&!S.fin&&!z){z=setTimeout(()=>{z=0;$('sal').textContent='Salir'},3e3);$('sal').textContent='¿Terminar?';return}clearTimeout(z);z=0;$('sal').textContent='Salir';S=null;$('jg').hidden=true;document.body.style.overflow=''};
 pinta0();navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 </script>
+<script>/* Contador de visitas anónimo: sin cookies ni datos personales. */try{if(/[?&]nocontar\b/.test(location.search)){localStorage.nocontar=1;alert('Listo: desde este navegador ya no se cuentan tus visitas.')}if(location.hostname==='kamelotusky.github.io'&&!localStorage.nocontar&&!sessionStorage.v_reloj){sessionStorage.v_reloj=1;navigator.sendBeacon('https://visitas.kamelotusky.workers.dev/v','reloj'+(matchMedia('(display-mode:standalone)').matches||navigator.standalone?' app':''))}}catch{}</script>
 </body>
 </html>

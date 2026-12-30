@@ -163,5 +163,6 @@ pintaCfg();
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script>
+<script>/* Contador de visitas anónimo: sin cookies ni datos personales. */try{if(/[?&]nocontar\b/.test(location.search)){localStorage.nocontar=1;alert('Listo: desde este navegador ya no se cuentan tus visitas.')}if(location.hostname==='kamelotusky.github.io'&&!localStorage.nocontar&&!sessionStorage.v_juegos){sessionStorage.v_juegos=1;navigator.sendBeacon('https://visitas.kamelotusky.workers.dev/v','juegos'+(matchMedia('(display-mode:standalone)').matches||navigator.standalone?' app':''))}}catch{}</script>
 </body>
 </html>
