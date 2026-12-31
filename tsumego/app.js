@@ -95,6 +95,6 @@ addEventListener('keydown',e=>{if(!P||e.altKey||e.ctrlKey||e.metaKey||!revelada(
 // Al pasar la medianoche en Chile aparecen los problemas nuevos sin recargar
 function cambia(){const h=indiceHoy();if(h===H)return;const enHoy=D===H;H=h;abre(nivel,enHoy?H:D)}
 setInterval(cambia,30000);document.addEventListener('visibilitychange',()=>document.hidden||cambia());
-$('vu').hidden=!/github\.io$/.test(location.hostname);
+
 await abre();
 if(/github\.io$/.test(location.hostname))navigator.serviceWorker?.register('sw.js').catch(()=>{});

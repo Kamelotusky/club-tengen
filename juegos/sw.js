@@ -1,5 +1,5 @@
 // Guarda los juegos para que funcionen sin conexión. Con conexión, siempre usa la versión más nueva.
-const C='tengen-juegos-1';
+const C='tengen-juegos-2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','geist.woff2','manifest.webmanifest','juegos-192.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('tengen-juegos-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;

@@ -1,4 +1,4 @@
-import{leer,tablero,camino,numero,xy}from'./sgf.js?v=18';import{comentario,agrega}from'./traduce.js?v=18';
+import{leer,tablero,camino,numero,xy}from'./sgf.js?v=19';import{comentario,agrega}from'./traduce.js?v=19';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),LET='ABCDEFGHJKLMNOPQRST',COL=['Blanco','Negro'];
 const APER={pd:'Hoshi (4-4)',qd:'Komoku (3-4)',qc:'San-san (3-3)',oc:'Mokuhazushi (5-3)',od:'Takamoku (5-4)',oe:'5-5',nc:'Oomokuhazushi (6-3)',nd:'Ootakamoku (6-4)',qj:'Reducción en el borde',pc:'Komoku (3-4)',pe:'Takamoku (5-4)',qe:'Mokuhazushi (5-3)'};
 const CRED=`<p class="mut">Kogo’s Joseki Dictionary, de Gary Odom, con aportes de Andre Ay, Alexander Dinerchtein y Stefan Verstraeten. Traducido desde los comentarios de Gary Odom. <a href="https://waterfire.us/joseki.htm" target="_blank" rel="noopener">Página oficial</a></p>`;
@@ -7,7 +7,7 @@ const CAL={b:'Buena',d:'Dudosa',m:'Error'};
 let dicc={},id='esenciales',n=null,T=0,inv=0,orig=false,busca='';
 let aj={};try{aj=JSON.parse(localStorage.getItem('tj-ajustes'))||{}}catch{}T=aj.T&7;inv=aj.inv?1:0;
 let fav=[];try{fav=JSON.parse(localStorage.getItem('tj-guardados'))||[]}catch{}
-const graba=()=>{try{localStorage.setItem('tj-ajustes',JSON.stringify({T,inv,id}));localStorage.setItem('tj-guardados',JSON.stringify(fav))}catch{}};
+const graba=()=>{try{localStorage.setItem('tj-ajustes',JSON.stringify({T,inv,id,e:aj.e}));localStorage.setItem('tj-guardados',JSON.stringify(fav))}catch{}};
 // Las 8 posiciones de la esquina: 4 refleja sobre la diagonal, 1 y 2 cambian de lado
 const gira=(x,y,t=T)=>{if(t&4)[x,y]=[18-y,18-x];if(t&1)x=18-x;if(t&2)y=18-y;return[x,y]},vuelve=(x,y,t=T)=>{if(t&1)x=18-x;if(t&2)y=18-y;if(t&4)[x,y]=[18-y,18-x];return[x,y]};
 const coord=m=>{if(!m)return m===''?'Pasa':'';const[x,y]=gira(...xy(m));return LET[x]+(19-y)},letra=(x,y)=>String.fromCharCode(97+x,97+y),color=t=>COL[inv?1-t:t];
@@ -121,11 +121,11 @@ const sigue=()=>{if(!n.k.length)return;const R=ramas(n);const L=n.k.length>1?R.f
 $('gua').onclick=()=>{const p=ruta(n),i=fav.findIndex(f=>f.id===id&&f.p===p);if(i>=0)fav.splice(i,1);else{let x=n,nom='';while(x&&!(nom=x.a?nombre(x):''))x=x.a;fav.unshift({id,p,n:(nom||'Posición')+(x!==n?`, jugada ${numero(n)}`:'')})}graba();pinta()};
 $('gir').onclick=()=>{T=T&4|[2,0,3,1][T&3];graba();pinta()};$('ref').onclick=()=>{T^=4;graba();pinta()};$('inv').onclick=()=>{inv^=1;graba();pinta()};
 $('ten').onclick=()=>{const R=ramas(n),t=R.find(r=>r.k.m===''),Q=R.filter(r=>otra(r.k,n));if(t)va(t.k);else if(Q.length===1)va(Q[0].k);else if(Q.length)$('dob')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else avisa('Esta posición no tiene variación con tenuki.')};
-$('ch').onclick=e=>{const b=e.target.closest('button');if(b)elige(b.dataset.k)};
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b){aj.e=1;elige(b.dataset.k)}};
 $('pa').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i){va(n.k[+b.dataset.i]);sube()}else if(b.dataset.p){va(busca1(b.dataset.p,dicc[id].raiz));sube()}else if(b.dataset.q){fav=fav.filter(f=>f.id!==id||f.p!==b.dataset.q);graba();pinta()}else if(b.id==='ori'){orig=!orig;pinta()}};
 const sube=()=>{const r=$('tb').getBoundingClientRect();if(r.top<0)$('tb').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 let esp;$('pa').oninput=e=>{if(e.target.id!=='bus')return;busca=e.target.value;clearTimeout(esp);esp=setTimeout(()=>$('res')&&halla(),180)};
 addEventListener('keydown',e=>{if(e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'&&n?.a)va(n.a);else if(e.key==='ArrowRight'&&n)sigue();else if(e.key==='Home'&&n)va(dicc[id].raiz);else return;e.preventDefault()});
 for(const k in FIJOS)dicc[k]={...FIJOS[k]};try{indexedDB.deleteDatabase('tengen-josekis')}catch{}
-const[hk,hp]=location.hash.slice(1).split('/');try{await elige(dicc[hk]?hk:dicc[aj.id]?aj.id:'todos',dicc[hk]?hp:'')}catch(e){console.error(e.stack);try{await elige("esenciales")}catch(e){console.error(e.stack);$('pa').innerHTML='<p>No se pudo cargar el diccionario. Revisa la conexión y vuelve a abrir la página.</p>'}}
+const[hk,hp]=location.hash.slice(1).split('/');try{await elige(dicc[hk]?hk:aj.e&&dicc[aj.id]?aj.id:'esenciales',dicc[hk]?hp:'')}catch(e){console.error(e.stack);try{await elige("esenciales")}catch(e){console.error(e.stack);$('pa').innerHTML='<p>No se pudo cargar el diccionario. Revisa la conexión y vuelve a abrir la página.</p>'}}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});

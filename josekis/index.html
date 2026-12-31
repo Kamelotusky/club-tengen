@@ -38,16 +38,17 @@ em{font-style:normal;font-size:14px;font-weight:650;white-space:nowrap;color:var
 .kg{margin-top:12px;max-width:62ch}.nt{margin-top:8px;font-size:14px}.ia{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--soft)}.fv{display:flex;gap:8px;align-items:stretch}.qu{margin-top:8px;padding:0 12px;border-radius:16px;font-size:14px;font-weight:600;color:var(--mut)}.fin{margin-top:18px;font-weight:600}
 @media(min-width:900px){main{max-width:1080px;padding:32px 28px 64px}.do{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:36px;align-items:start}.iz{position:sticky;top:16px}#pa{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:14px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:600;line-height:1.2;text-decoration:none}.volver svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}main>h1{margin-top:16px}
 </style>
 </head>
 <body>
-<main><a class="vu" href="../">Club Tengen</a><h1>Josekis</h1><div id="ch" role="group" aria-label="Diccionarios"></div>
+<main><a class="volver" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver al Portal</a><h1>Josekis</h1><div id="ch" role="group" aria-label="Diccionarios"></div>
 <div class="do"><div class="iz"><svg id="tb" viewBox="0 0 137 137" role="img" aria-label="Tablero"></svg>
 <div class="ba"><button id="ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg><span>Inicio</span></button><button id="atr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Atrás</span></button><button id="sig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Siguiente</span></button><button id="gua" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Guardar</span></button></div>
 <button id="ten"><b>Tenuki</b><small></small></button>
 <div class="vi"><button id="gir">Cambiar esquina</button><button id="ref">Reflejar</button><button id="inv" aria-pressed="false">Cambiar colores</button></div><div id="msg" role="status"></div></div>
 <div id="pa"></div></div></main>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app.js?v=19"></script>
 <script>/* Contador de visitas anónimo: sin cookies ni datos personales. */try{if(/[?&]nocontar\b/.test(location.search)){localStorage.nocontar=1;alert('Listo: desde este navegador ya no se cuentan tus visitas.')}if(location.hostname==='kamelotusky.github.io'&&!localStorage.nocontar&&!sessionStorage.v_josekis){sessionStorage.v_josekis=1;navigator.sendBeacon('https://visitas.kamelotusky.workers.dev/v','josekis'+(matchMedia('(display-mode:standalone)').matches||navigator.standalone?' app':''))}}catch{}</script>
 </body>
 </html>
